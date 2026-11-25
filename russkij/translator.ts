@@ -11,6 +11,7 @@ const FOREIGN_TEXT_ZONES = [
   "[data-sidebar-project-id]",
   "[data-file-preview-scroll-container]:not(:has([data-panel-new-tab-page]))",
   "[data-code]",
+  "[data-no-translate]",
   "li[data-index]:not([data-sonner-toast])",
   "[contenteditable]",
   "select",

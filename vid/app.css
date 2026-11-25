@@ -5,6 +5,15 @@
 [data-scroll-overlay]:has([data-thread-toc]) { z-index: auto !important; }
 [data-thread-toc] { z-index: 30; }
 
+/* На узком экране кнопки нового чата переносятся по одной, даже когда модель добавляет свои настройки. */
+@media (max-width: 767px) {
+  [data-new-thread-footer] {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  [data-new-thread-footer] > div { display: contents; }
+}
+
 /* Поле ответа вне телефона: одна строка, когда пусто, и около 6 строк при длинном тексте. Свёрнутая полоска у bb отмечена классом h-12, её не трогаем. */
 @media not ((max-width: 767px) and (pointer: coarse)) {
   [data-follow-up-composer] [data-promptbox-editor-scroll]:not(.h-12) {
@@ -27,6 +36,12 @@
     margin-top: 0;
   }
 }
+
+/*
+ * Плашка режима агента Gemini «По умолчанию» спрятана совсем, решение владельца 21.11.2026: в новом чате на её месте выбор аккаунта.
+ * Поле на Gemini узнаём по логотипу провайдера в кнопке модели; у остальных моделей, например Build и Plan у OpenCode, плашка остаётся.
+ */
+:is([data-app-composer], [data-follow-up-composer]):has([data-provider-logo*="/providers/acp-gemini/"]) button[aria-label="Agent options"] { display: none !important; }
 
 /* Строка «Размышление» шире меню и обрезана с обеих сторон, прокрутки у неё нет: крайние варианты недостижимы. Переносим на вторую строку. */
 [role="radiogroup"][aria-label="Reasoning"] {

@@ -21,7 +21,8 @@ export class ArchiveAnchor {
   private observer: MutationObserver | null = null;
 
   constructor(private readonly root: HTMLElement) {
-    this.node.className = "shrink-0";
+    // Раздел сжимается первым, когда снизу не хватает места карточке лимитов: внутри у него своя прокрутка.
+    this.node.className = "flex min-h-0 shrink flex-col";
     // Стили плагина действуют только внутри узла с такими метками, а этот узел лежит вне места, куда bb ставит плагин.
     this.node.setAttribute("data-bb-plugin-root", "");
     this.node.setAttribute("data-bb-plugin", "vid");
@@ -99,7 +100,7 @@ function ArchivedThreads() {
   if (archive?.status === "loading") return <p className={note}>Загружаем архив…</p>;
   if (rows.length === 0) return <p className={note}>В архиве пока пусто.</p>;
   return (
-    <div className="max-h-[40vh] overflow-y-auto px-1 pb-1">
+    <div className="min-h-0 max-h-[40vh] overflow-y-auto px-1 pb-1">
       <ul>{rows.map((thread) => <ArchivedRow key={thread.id} thread={thread} />)}</ul>
       {archive?.hasNextPage ? (
         <button type="button" disabled={archive.isFetchingNextPage} onClick={() => void archive.fetchNextPage()} className="w-full rounded-md py-1.5 text-sm text-muted-foreground hover:bg-state-hover">
@@ -118,8 +119,8 @@ export function ArchiveSection() {
     return () => anchor.stop();
   }, [anchor]);
   return createPortal(
-    <section className="border-t border-border">
-      <button type="button" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="flex min-h-9 w-full items-center gap-2 px-3 text-sm text-muted-foreground hover:bg-state-hover hover:text-foreground max-md:pointer-coarse:min-h-11">
+    <section className="flex min-h-0 flex-col border-t border-border">
+      <button type="button" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="flex min-h-9 w-full shrink-0 items-center gap-2 px-3 text-sm text-muted-foreground hover:bg-state-hover hover:text-foreground max-md:pointer-coarse:min-h-11">
         <Icon name={isOpen ? "ChevronDown" : "ChevronRight"} className="size-4" aria-hidden="true" />
         Архивные чаты
       </button>

@@ -5,11 +5,11 @@ var __export = (target, all) => {
 };
 
 // package.json
-var version = "1.0.6";
+var version = "1.0.7";
 
 // src/account.ts
-import { mkdir as mkdir10, writeFile as writeFile8 } from "node:fs/promises";
-import { dirname as dirname8 } from "node:path";
+import { mkdir as mkdir11, writeFile as writeFile9 } from "node:fs/promises";
+import { dirname as dirname9 } from "node:path";
 
 // ../../vscode/claude-russia/src/computer.ts
 import { execFile } from "node:child_process";
@@ -366,7 +366,7 @@ import { gunzipSync } from "node:zlib";
 import { dirname as dirname4 } from "node:path";
 
 // ../../vscode/claude-russia/package.json
-var version2 = "1.0.9";
+var version2 = "1.0.10";
 
 // ../../vscode/claude-russia/src/server.ts
 var DeviceGone = class extends Error {
@@ -1773,6 +1773,7 @@ var teksty_default = {
   },
   \u042410: {
     \u0441\u043A\u0430\u0447\u0430\u0442\u044C: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C",
+    \u0430\u0440\u0445\u0438\u0432: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u0432\u0441\u0451 \u0430\u0440\u0445\u0438\u0432\u043E\u043C",
     "\u043D\u043E\u0432\u044B\u0439 \u0444\u0430\u0439\u043B": "\u041D\u043E\u0432\u044B\u0439 \u0444\u0430\u0439\u043B",
     "\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430": "\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430",
     \u043F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C: "\u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C",
@@ -2319,6 +2320,20 @@ var teksty_default = {
     \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C",
     "\u043D\u0435\u0442 \u0432\u0445\u043E\u0434\u0430": "Claude Russia: \u0447\u0442\u043E\u0431\u044B \u0447\u0430\u0442 \u0437\u0430\u0440\u0430\u0431\u043E\u0442\u0430\u043B, \u0432\u043E\u0439\u0434\u0438\u0442\u0435 \u0432 Claude Russia \u0432 \u043C\u0435\u043D\u044E bb \u0441\u043B\u0435\u0432\u0430 \u0432\u043D\u0438\u0437\u0443.",
     \u043B\u0438\u043C\u0438\u0442\u044B: "\u041B\u0438\u043C\u0438\u0442\u044B Claude Russia"
+  },
+  \u041F\u0410\u0423\u0417\u0410: {
+    "\u0441\u0440\u043E\u043A \u0438\u0434\u0451\u0442": "\u041E\u043F\u043B\u0430\u0447\u0435\u043D\u043E \u0434\u043E 11 \u043D\u043E\u044F\u0431\u0440\u044F. \u0410\u0432\u0442\u043E\u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u0435 \u043D\u0430 \u043F\u0430\u0443\u0437\u0435: \u0432 \u044D\u0442\u043E\u0442 \u0434\u0435\u043D\u044C \u043C\u044B \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0441\u043F\u0438\u0448\u0435\u043C. \u0414\u043E\u0441\u0442\u0443\u043F \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u0441\u0440\u043E\u043A\u0430, \u043E \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u0438 \u043D\u0430\u043F\u0438\u0448\u0435\u043C \u043D\u0430 \u043F\u043E\u0447\u0442\u0443.",
+    "\u0441\u0440\u043E\u043A \u043A\u043E\u043D\u0447\u0438\u043B\u0441\u044F": "\u041E\u043F\u043B\u0430\u0447\u0435\u043D\u043E \u0434\u043E 11 \u043D\u043E\u044F\u0431\u0440\u044F. \u041F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u0435 \u043D\u0430 \u043F\u0430\u0443\u0437\u0435, \u043F\u043E\u043A\u0430 \u043C\u044B \u0440\u0430\u0441\u0448\u0438\u0440\u044F\u0435\u043C \u043C\u043E\u0449\u043D\u043E\u0441\u0442\u0438. \u0427\u0430\u0442\u044B \u0438 \u0444\u0430\u0439\u043B\u044B \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B, \u043D\u0430\u043F\u0438\u0448\u0435\u043C \u043D\u0430 \u043F\u043E\u0447\u0442\u0443, \u043A\u043E\u0433\u0434\u0430 \u043E\u0442\u043A\u0440\u043E\u0435\u043C.",
+    \u043E\u0442\u043C\u0435\u043D\u0435\u043D\u0430: "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u043E\u0442\u043C\u0435\u043D\u0435\u043D\u0430. \u041E\u043F\u043B\u0430\u0447\u0435\u043D\u043E \u0434\u043E 11 \u043D\u043E\u044F\u0431\u0440\u044F, \u0434\u043E\u0441\u0442\u0443\u043F \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u0441\u0440\u043E\u043A\u0430. \u041F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u044F \u043D\u0430 \u043F\u0430\u0443\u0437\u0435, \u043D\u0430\u043F\u0438\u0448\u0435\u043C \u043D\u0430 \u043F\u043E\u0447\u0442\u0443, \u043A\u043E\u0433\u0434\u0430 \u043E\u0442\u043A\u0440\u043E\u0435\u043C.",
+    \u0441\u0447\u0451\u0442: "\u041E\u043F\u043B\u0430\u0447\u0435\u043D\u043E \u0434\u043E 11 \u043D\u043E\u044F\u0431\u0440\u044F. \u0421\u0447\u0451\u0442 \u043D\u0430 \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u0435 \u043C\u044B \u043D\u0435 \u0432\u044B\u0441\u0442\u0430\u0432\u0438\u043C: \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u044F \u043D\u0430 \u043F\u0430\u0443\u0437\u0435. \u0414\u043E\u0441\u0442\u0443\u043F \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u0441\u0440\u043E\u043A\u0430, \u043E \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u0438 \u043D\u0430\u043F\u0438\u0448\u0435\u043C \u043D\u0430 \u043F\u043E\u0447\u0442\u0443.",
+    "\u043D\u0430\u0434 \u043F\u043E\u043B\u0435\u043C": "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u043B\u0430\u0441\u044C, \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u044F \u043D\u0430 \u043F\u0430\u0443\u0437\u0435. \u0427\u0430\u0442\u044B \u0438 \u0444\u0430\u0439\u043B\u044B \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B, \u043D\u0430\u043F\u0438\u0448\u0435\u043C, \u043A\u043E\u0433\u0434\u0430 \u043E\u0442\u043A\u0440\u043E\u0435\u043C.",
+    "\u043E\u043A\u043D\u043E, \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A": "\u041C\u044B \u043D\u0435 \u0441\u043F\u0438\u0441\u0430\u043B\u0438 \u043E\u043F\u043B\u0430\u0442\u0443: \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u044F \u043D\u0430 \u043F\u0430\u0443\u0437\u0435",
+    "\u043E\u043A\u043D\u043E, \u0442\u0435\u043A\u0441\u0442": "11 \u043D\u043E\u044F\u0431\u0440\u044F \u0434\u043E\u043B\u0436\u043D\u043E \u0431\u044B\u043B\u043E \u043F\u0440\u043E\u0439\u0442\u0438 \u0430\u0432\u0442\u043E\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435 \u0437\u0430 \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0443 \xAB\u041B\u0438\u0447\u043D\u044B\u0439\xBB, \u043D\u043E \u043C\u044B \u0435\u0433\u043E \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u043B\u0438 \u0441\u0430\u043C\u0438, \u0441 \u043A\u0430\u0440\u0442\u044B \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0441\u043F\u0438\u0441\u0430\u043D\u043E. \u041F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u044F \u0438 \u043D\u043E\u0432\u044B\u0435 \u043E\u043F\u043B\u0430\u0442\u044B \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E \u043D\u0430 \u043F\u0430\u0443\u0437\u0435: \u0441\u043D\u0438\u0436\u0430\u0435\u043C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443 \u043D\u0430 \u0441\u0435\u0440\u0432\u0438\u0441 \u0438 \u043D\u0430\u0440\u0430\u0449\u0438\u0432\u0430\u0435\u043C \u043C\u043E\u0449\u043D\u043E\u0441\u0442\u0438. Claude \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442, \u0430 \u0432\u0445\u043E\u0434, \u0447\u0430\u0442\u044B \u0438 \u0444\u0430\u0439\u043B\u044B \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B. \u041A\u0430\u043A \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0442\u043A\u0440\u043E\u0435\u043C \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u044F, \u043D\u0430\u043F\u0438\u0448\u0435\u043C \u043D\u0430 \u043F\u043E\u0447\u0442\u0443.",
+    "\u043E\u043A\u043D\u043E, \u043A\u043D\u043E\u043F\u043A\u0430": "\u041F\u043E\u043D\u044F\u0442\u043D\u043E",
+    "\u043F\u0440\u0438\u0433\u043B\u0430\u0441\u0438\u0442\u044C \u0434\u0440\u0443\u0433\u0430": "\u041F\u0440\u0438\u0433\u043B\u0430\u0448\u0435\u043D\u0438\u044F \u043D\u0430 \u043F\u0430\u0443\u0437\u0435: \u043F\u043E\u043A\u0430 \u043C\u044B \u0440\u0430\u0441\u0448\u0438\u0440\u044F\u0435\u043C \u043C\u043E\u0449\u043D\u043E\u0441\u0442\u0438, \u043F\u043E \u0441\u0441\u044B\u043B\u043A\u0435 \u043D\u0435\u043B\u044C\u0437\u044F \u043E\u0444\u043E\u0440\u043C\u0438\u0442\u044C \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0443. \u041D\u0430\u0447\u0438\u0441\u043B\u0435\u043D\u043D\u044B\u0435 \u0431\u043E\u043D\u0443\u0441\u044B \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B.",
+    \u043A\u043E\u043C\u0430\u043D\u0434\u0430: "\u041F\u0440\u0438\u0433\u043B\u0430\u0448\u0430\u0442\u044C \u043D\u043E\u0432\u044B\u0445 \u043A\u043E\u043B\u043B\u0435\u0433 \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u043B\u044C\u0437\u044F: \u043F\u0440\u043E\u0434\u043B\u0435\u043D\u0438\u044F \u0438 \u043D\u043E\u0432\u044B\u0435 \u043E\u043F\u043B\u0430\u0442\u044B \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E \u043D\u0430 \u043F\u0430\u0443\u0437\u0435. \u0423\u0436\u0435 \u043F\u0440\u0438\u0433\u043B\u0430\u0448\u0451\u043D\u043D\u044B\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442.",
+    "\u0443\u0434\u0430\u043B\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u0443": "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u0442\u0441\u044F 11 \u043D\u043E\u044F\u0431\u0440\u044F.",
+    "\u0443\u0434\u0430\u043B\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u0443, \u0441\u0440\u043E\u043A \u043A\u043E\u043D\u0447\u0438\u043B\u0441\u044F": "\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430 \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u043B\u0430\u0441\u044C 11 \u043D\u043E\u044F\u0431\u0440\u044F."
   }
 };
 
@@ -2826,12 +2841,12 @@ var BbFiles = class _BbFiles {
     return [
       "---",
       "name: usage",
-      "description: \u041B\u0438\u043C\u0438\u0442\u044B \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0438 Claude Russia",
+      "description: \u0422\u0435\u043A\u0443\u0449\u0438\u0435 \u043B\u0438\u043C\u0438\u0442\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F",
       "disable-model-invocation: true",
       `model: ${model}`,
       "---",
       "",
-      "\u0412\u044B\u0437\u043E\u0432\u0438 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 limity \u043E\u0442 Claude Russia \u0431\u0435\u0437 \u0430\u0440\u0433\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u0438 \u043E\u0442\u0432\u0435\u0442\u044C \u0440\u043E\u0432\u043D\u043E \u0435\u0433\u043E \u0441\u0442\u0440\u043E\u043A\u0430\u043C\u0438, \u0434\u043E\u0441\u043B\u043E\u0432\u043D\u043E \u0438 \u0432 \u0442\u043E\u043C \u0436\u0435",
+      "\u0412\u044B\u0437\u043E\u0432\u0438 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 limity \u0431\u0435\u0437 \u0430\u0440\u0433\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u0438 \u043E\u0442\u0432\u0435\u0442\u044C \u0440\u043E\u0432\u043D\u043E \u0435\u0433\u043E \u0441\u0442\u0440\u043E\u043A\u0430\u043C\u0438, \u0434\u043E\u0441\u043B\u043E\u0432\u043D\u043E \u0438 \u0432 \u0442\u043E\u043C \u0436\u0435",
       "\u043F\u043E\u0440\u044F\u0434\u043A\u0435, \u043A\u0430\u0436\u0434\u0443\u044E \u0441\u0442\u0440\u043E\u043A\u0443 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u043C \u0430\u0431\u0437\u0430\u0446\u0435\u043C. \u041D\u0435 \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0439 \u0441\u0432\u043E\u0438\u0445 \u0441\u043B\u043E\u0432, \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u0432 \u0438 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F.",
       ""
     ].join("\n");
@@ -2912,8 +2927,8 @@ var MachineLine = class {
 
 // src/program.ts
 import { createReadStream as createReadStream2, createWriteStream } from "node:fs";
-import { chmod as chmod4, mkdir as mkdir9, readFile as readFile6, rename as rename2, rm as rm6, writeFile as writeFile7 } from "node:fs/promises";
-import { join as join8 } from "node:path";
+import { chmod as chmod4, mkdir as mkdir10, readFile as readFile7, rename as rename2, rm as rm6, writeFile as writeFile8 } from "node:fs/promises";
+import { join as join9 } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { createGunzip } from "node:zlib";
 
@@ -3099,9 +3114,198 @@ var Download = class _Download {
 };
 
 // ../../vscode/claude-russia/src/windowFiles.ts
-import { chmod as chmod3, mkdir as mkdir8, readFile as readFile5, writeFile as writeFile6 } from "node:fs/promises";
-import { join as join7 } from "node:path";
-var MCP_NAME = "claude-russia";
+import { chmod as chmod3, mkdir as mkdir9, readFile as readFile6, writeFile as writeFile7 } from "node:fs/promises";
+import { join as join8 } from "node:path";
+
+// ../../vscode/claude-russia/src/mcp/tools.ts
+import { randomUUID } from "node:crypto";
+import { mkdir as mkdir8, readdir as readdir5, readFile as readFile5, stat as stat2, writeFile as writeFile6 } from "node:fs/promises";
+import { homedir as homedir2, tmpdir } from "node:os";
+import { basename as basename2, dirname as dirname8, join as join7, relative, resolve as resolve2 } from "node:path";
+var MODEL_ERRORS = {
+  "\u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E": "\u0423\u0434\u0430\u043B\u0451\u043D\u043D\u044B\u0439 \u0441\u0435\u0440\u0432\u0435\u0440 \u0435\u0449\u0451 \u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0451\u043D. \u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0435\u0433\u043E \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445.",
+  "\u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u043E": "\u0414\u043E\u0441\u0442\u0443\u043F \u043A \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u043C\u0443 \u0441\u0435\u0440\u0432\u0435\u0440\u0443 \u043E\u0442\u043A\u043B\u044E\u0447\u0451\u043D. \u0427\u0442\u043E\u0431\u044B \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C, \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435\u0441\u044C \u0437\u0430\u043D\u043E\u0432\u043E.",
+  "\u043B\u0438\u043C\u0438\u0442\u044B \u043D\u0435 \u043F\u0440\u0438\u0448\u043B\u0438": "\u041D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u0443\u0437\u043D\u0430\u0442\u044C \u043B\u0438\u043C\u0438\u0442\u044B. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0447\u0435\u0440\u0435\u0437 \u043C\u0438\u043D\u0443\u0442\u0443."
+};
+var TOOLS = [
+  {
+    name: "komanda",
+    description: "\u0412\u044B\u043F\u043E\u043B\u043D\u044F\u0435\u0442 \u043A\u043E\u043C\u0430\u043D\u0434\u0443 \u043D\u0430 \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u043C \u0441\u0435\u0440\u0432\u0435\u0440\u0435, \u0432 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0435 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430, \u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0435\u0451 \u0432\u044B\u0432\u043E\u0434 \u0438 \u043A\u043E\u0434 \u0432\u044B\u0445\u043E\u0434\u0430. \u0417\u0432\u0430\u0442\u044C, \u043A\u043E\u0433\u0434\u0430 \u043D\u0430\u0432\u044B\u043A \u0432\u0435\u043B\u0438\u0442 \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u0441\u0435\u0440\u0432\u0435\u0440\u043D\u0443\u044E \u043A\u043E\u043C\u0430\u043D\u0434\u0443, \u043A\u043E\u0442\u043E\u0440\u043E\u0439 \u043D\u0435\u0442 \u043D\u0430 \u044D\u0442\u043E\u043C \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: cc-find \u0438 \u0434\u0440\u0443\u0433\u0438\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u044B \u043D\u0430\u0432\u044B\u043A\u043E\u0432 \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430, \u043F\u043E\u0438\u0441\u043A \u043F\u043E \u043A\u043E\u0440\u043E\u0431\u043A\u0435 \u0437\u043D\u0430\u043D\u0438\u0439 \u043A\u043B\u0443\u0431\u0430, \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0430\u043C \u043B\u0435\u043A\u0446\u0438\u0439 \u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C \u0432\u0441\u0442\u0440\u0435\u0447 (rg), \u0437\u0430\u043F\u0440\u043E\u0441\u044B \u043A \u0431\u0430\u0437\u0435 \u043A\u043B\u0443\u0431\u0430, \u0441\u043A\u0440\u0438\u043F\u0442\u044B \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0438 \u043F\u043E\u0441\u0430\u0434\u043E\u0447\u043D\u043E\u0439 \u043D\u0430 lp.galera-club.ru, \u0432\u0451\u0440\u0441\u0442\u043A\u0443 PDF \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u043E\u043C \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u041F\u0443\u0442\u0438 \u0432 \u043A\u043E\u043C\u0430\u043D\u0434\u0435 \u2014 \u0441\u0435\u0440\u0432\u0435\u0440\u043D\u044B\u0435, \u043A\u0430\u043A \u0432 \u0442\u0435\u043A\u0441\u0442\u0435 \u043D\u0430\u0432\u044B\u043A\u0430. \u041A\u043E\u043C\u0430\u043D\u0434\u0430 \u0438\u0434\u0451\u0442 \u0434\u043E 90 \u0441\u0435\u043A\u0443\u043D\u0434, \u0432\u044B\u0432\u043E\u0434 \u0434\u043E 1 \u041C\u0438\u0411.",
+    inputSchema: {
+      type: "object",
+      properties: { command: { type: "string", description: "\u041A\u043E\u043C\u0430\u043D\u0434\u0430 bash \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435" } },
+      required: ["command"]
+    }
+  },
+  {
+    name: "zagruzit",
+    description: "\u041F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442 \u0444\u0430\u0439\u043B \u0438\u043B\u0438 \u043F\u0430\u043F\u043A\u0443 \u0441 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u0432 \u0440\u0430\u0431\u043E\u0447\u0443\u044E \u043F\u0430\u043F\u043A\u0443 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430 \u043D\u0430 \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u043C \u0441\u0435\u0440\u0432\u0435\u0440\u0435. \u0417\u0432\u0430\u0442\u044C, \u043A\u043E\u0433\u0434\u0430 \u043D\u0430\u0432\u044B\u043A\u0443 \u043D\u0443\u0436\u0435\u043D \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0444\u0430\u0439\u043B, \u0441\u043E\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0437\u0434\u0435\u0441\u044C: \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u043F\u043E\u0441\u0430\u0434\u043E\u0447\u043D\u0430\u044F \u043F\u0435\u0440\u0435\u0434 \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0435\u0439. local \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435 (\u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438), remote \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435.",
+    inputSchema: {
+      type: "object",
+      properties: { local: { type: "string" }, remote: { type: "string" } },
+      required: ["local", "remote"]
+    }
+  },
+  {
+    name: "skachat",
+    description: "\u041F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442 \u0444\u0430\u0439\u043B \u0441 \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u0433\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043D\u0430 \u044D\u0442\u043E\u0442 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440. \u0417\u0432\u0430\u0442\u044C, \u043A\u043E\u0433\u0434\u0430 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u043D\u0430\u0432\u044B\u043A\u0430 \u043B\u0435\u0436\u0438\u0442 \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435: \u0433\u043E\u0442\u043E\u0432\u044B\u0439 PDF \u043B\u0438\u0434-\u043C\u0430\u0433\u043D\u0438\u0442\u0430, \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F \u0438\u0437 \u043A\u043E\u0440\u043E\u0431\u043A\u0438 \u0437\u043D\u0430\u043D\u0438\u0439. remote \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435, local \u2014 \u043A\u0443\u0434\u0430 \u043F\u043E\u043B\u043E\u0436\u0438\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435 (\u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438).",
+    inputSchema: {
+      type: "object",
+      properties: { remote: { type: "string" }, local: { type: "string" } },
+      required: ["remote", "local"]
+    }
+  },
+  {
+    name: "prochitat",
+    description: "\u0427\u0438\u0442\u0430\u0435\u0442 \u0441 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u043A\u043D\u0438\u0433\u0443, \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0438\u043B\u0438 \u043F\u0440\u0435\u0437\u0435\u043D\u0442\u0430\u0446\u0438\u044E \u043B\u044E\u0431\u043E\u0433\u043E \u043E\u0444\u0438\u0441\u0430: Excel, Word, PowerPoint, OpenDocument, Apple Numbers, Pages \u0438 Keynote, \u0441\u0442\u0430\u0440\u044B\u0435 xls, doc \u0438 ppt, rtf. \u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u0447\u0442\u0435\u043D\u0438\u044F \u0442\u0430\u043A\u0438\u0435 \u0444\u0430\u0439\u043B\u044B \u043D\u0435 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442, \u043F\u0438\u0442\u043E\u043D \u0434\u043B\u044F \u043D\u0438\u0445 \u043D\u0435 \u043D\u0443\u0436\u0435\u043D \u2014 \u0437\u0432\u0430\u0442\u044C \u044D\u0442\u043E\u0442. \u0424\u0430\u0439\u043B \u043D\u0430 \u0432\u0440\u0435\u043C\u044F \u0447\u0442\u0435\u043D\u0438\u044F \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u0432 \u043F\u0430\u043F\u043A\u0443 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430 \u043D\u0430 \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u043C \u0441\u0435\u0440\u0432\u0435\u0440\u0435, \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u0442\u0430\u043C \u0438 \u0441\u0440\u0430\u0437\u0443 \u0441\u0442\u0438\u0440\u0430\u0435\u0442\u0441\u044F. \u041A\u043D\u0438\u0433\u0430 \u0431\u0435\u0437 \u043B\u0438\u0441\u0442\u0430 \u2014 \u0441\u043F\u0438\u0441\u043E\u043A \u043B\u0438\u0441\u0442\u043E\u0432, \u0441 \u043B\u0438\u0441\u0442\u043E\u043C \u2014 \u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u0441\u0442\u0430 \u0447\u0435\u0440\u0435\u0437 \u0442\u0430\u0431\u0443\u043B\u044F\u0446\u0438\u044E. \u0414\u043B\u0438\u043D\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u0446\u0435\u043B\u0438\u043A\u043E\u043C \u043B\u043E\u0436\u0438\u0442\u0441\u044F \u0444\u0430\u0439\u043B\u043E\u043C \u043D\u0430 \u044D\u0442\u043E\u0442 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440, \u043F\u0443\u0442\u044C \u043A \u043D\u0435\u043C\u0443 \u043F\u0440\u0438\u0434\u0451\u0442 \u0432 \u043E\u0442\u0432\u0435\u0442\u0435. path \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: \u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438, \u043F\u043E\u043B\u043D\u044B\u0439 \u0438\u043B\u0438 \u0441 ~.",
+    inputSchema: {
+      type: "object",
+      properties: { path: { type: "string" }, sheet: { type: "string", description: "\u0418\u043C\u044F \u043B\u0438\u0441\u0442\u0430 \u043A\u043D\u0438\u0433\u0438" } },
+      required: ["path"]
+    }
+  },
+  {
+    name: "limity",
+    description: "\u0422\u0435\u043A\u0443\u0449\u0438\u0435 \u043B\u0438\u043C\u0438\u0442\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F \u044D\u0442\u043E\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430: \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0442\u0440\u0430\u0447\u0435\u043D\u043E \u0437\u0430 5 \u0447\u0430\u0441\u043E\u0432 \u0438 \u0437\u0430 \u043D\u0435\u0434\u0435\u043B\u044E \u0438 \u043A\u043E\u0433\u0434\u0430 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F.",
+    inputSchema: {
+      type: "object",
+      properties: { hook: { type: "string", description: "\u0422\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0445\u0443\u043A\u0430 /usage: \u0438\u043C\u044F \u0441\u043E\u0431\u044B\u0442\u0438\u044F, \u043E\u0442\u0432\u0435\u0442 \u043F\u0440\u0438\u0434\u0451\u0442 JSON \u0445\u0443\u043A\u0430" } }
+    }
+  }
+];
+var READ_DIR = ".tmp/prochitat";
+var FULL_MARK = "@@workspace-tools-full-text@@";
+var Tools = class _Tools {
+  /** secrets — путь к secrets.json, server — адрес сервиса, cwd — рабочая папка для путей на компьютере, client —
+      версия программы компьютера для сервиса (у плагина bb своя, у VS Code — по умолчанию). */
+  constructor(secrets, server, cwd, client) {
+    this.secrets = secrets;
+    this.server = server;
+    this.cwd = cwd;
+    this.client = client;
+  }
+  secrets;
+  server;
+  cwd;
+  client;
+  list() {
+    return TOOLS;
+  }
+  async call(name, args) {
+    const device = await new SecretsFile(this.secrets).read();
+    if (!device) return _Tools.fail(MODEL_ERRORS["\u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E"]);
+    const server = new Server(this.server, device.token, this.client);
+    try {
+      switch (name) {
+        case "komanda":
+          return await this.komanda(server, String(args.command ?? ""));
+        case "zagruzit":
+          return await this.zagruzit(server, String(args.local ?? ""), String(args.remote ?? ""));
+        case "skachat":
+          return await this.skachat(server, String(args.remote ?? ""), String(args.local ?? ""));
+        case "prochitat":
+          return await this.prochitat(server, String(args.path ?? ""), String(args.sheet ?? ""));
+        case "limity":
+          return _Tools.limity(limitText(await server.limits(), Date.now()).join("\n"), args.hook);
+        default:
+          return _Tools.fail(`\u043D\u0435\u0442 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0430 ${name}`);
+      }
+    } catch (error62) {
+      if (error62 instanceof DeviceGone) return _Tools.fail(MODEL_ERRORS["\u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u043E"]);
+      if (name === "limity") return _Tools.fail(MODEL_ERRORS["\u043B\u0438\u043C\u0438\u0442\u044B \u043D\u0435 \u043F\u0440\u0438\u0448\u043B\u0438"]);
+      return _Tools.fail(String(error62.message));
+    }
+  }
+  async komanda(server, command) {
+    const ran = await server.komanda(command);
+    let text = ran.code === 0 ? ran.out : `${ran.out}
+[\u043A\u043E\u0434 \u0432\u044B\u0445\u043E\u0434\u0430 ${ran.code}]`;
+    if (ran.cut) text += "\n[\u0432\u044B\u0432\u043E\u0434 \u043E\u0431\u0440\u0435\u0437\u0430\u043D \u0434\u043E 1 \u041C\u0438\u0411, \u0441\u0443\u0437\u044C \u043A\u043E\u043C\u0430\u043D\u0434\u0443]";
+    return { content: [{ type: "text", text: text || "(\u043F\u0443\u0441\u0442\u043E\u0439 \u0432\u044B\u0432\u043E\u0434)" }], isError: ran.code !== 0 };
+  }
+  async zagruzit(server, local, remote) {
+    const from = resolve2(this.cwd, local);
+    const files = (await stat2(from)).isDirectory() ? await _Tools.walk(from) : [from];
+    const base = files.length === 1 && files[0] === from ? null : from;
+    let bytes = 0;
+    for (const file2 of files) {
+      const body = await readFile5(file2);
+      const target = base ? `${remote.replace(/\/+$/, "")}/${relative(base, file2).split("\\").join("/")}` : remote;
+      await server.putFile(target, body);
+      bytes += body.length;
+    }
+    return _Tools.ok(`\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u043E \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440: ${files.length} \u0444\u0430\u0439\u043B(\u043E\u0432), ${bytes} \u0431\u0430\u0439\u0442, \u0432 ${remote}`);
+  }
+  async skachat(server, remote, local) {
+    const body = await server.getFile(remote);
+    const to = resolve2(this.cwd, local);
+    await mkdir8(dirname8(to), { recursive: true });
+    await writeFile6(to, body);
+    return _Tools.ok(`\u0421\u043A\u0430\u0447\u0430\u043D\u043E \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430: ${to}, ${body.length} \u0431\u0430\u0439\u0442`);
+  }
+  /** Файл едет в свою временную папку на сервере, читается там galera-read и стирается той же
+      командой. Длинный вывод galera-read кладёт файлом рядом: команда печатает его за меткой, а мы
+      кладём его на компьютер и подменяем в ответе серверный путь местным. */
+  async prochitat(server, path, sheet) {
+    const from = resolve2(this.cwd, path.replace(/^~(?=$|[\\/])/, homedir2()));
+    let body;
+    try {
+      body = await readFile5(from);
+    } catch {
+      return _Tools.fail(`\u043D\u0435 \u043D\u0430\u0448\u0451\u043B \u0444\u0430\u0439\u043B \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: ${from}`);
+    }
+    const name = basename2(from);
+    const dir = randomUUID();
+    await server.putFile(`${READ_DIR}/${dir}/${name}`, body);
+    const quote = (text2) => `'${text2.replace(/'/g, "'\\''")}'`;
+    const ran = await server.komanda(
+      `d="$PWD/${READ_DIR}/${dir}"; trap 'rm -rf "$d"' EXIT; trap 'exit 124' TERM; cd "$d" || exit 1; CC_JAIL_CWD="$d" galera-read ${quote(name)}${sheet ? ` ${quote(sheet)}` : ""} 2>&1; code=$?; for f in *.txt; do [ -f "$f" ] && printf '\\n%s %s\\n' ${FULL_MARK} "$f" && cat "$f"; done; exit $code`
+    );
+    const [said, full] = _Tools.split(ran.out);
+    let text = said.trim();
+    if (full) {
+      const local = join7(tmpdir(), "workspace-tools", "prochitat", full.name);
+      await mkdir8(dirname8(local), { recursive: true });
+      await writeFile6(local, full.text);
+      text = text.replace(/Полный текст лежит в \S.*$/m, `\u041F\u043E\u043B\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u043B\u0435\u0436\u0438\u0442 \u043D\u0430 \u044D\u0442\u043E\u043C \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: ${local}`);
+    }
+    if (ran.cut) text += "\n[\u0442\u0435\u043A\u0441\u0442 \u0434\u043B\u0438\u043D\u043D\u0435\u0435 1 \u041C\u0438\u0411 \u0438 \u043E\u0431\u0440\u0435\u0437\u0430\u043D: \u0447\u0438\u0442\u0430\u0439 \u043A\u043D\u0438\u0433\u0443 \u043F\u043E \u043B\u0438\u0441\u0442\u0430\u043C]";
+    return { content: [{ type: "text", text: text || "(\u043F\u0443\u0441\u0442\u043E\u0439 \u0444\u0430\u0439\u043B)" }], isError: ran.code !== 0 };
+  }
+  /** Вывод команды до метки и полный текст после неё, если galera-read его выложил. */
+  static split(out) {
+    const at = out.indexOf(`
+${FULL_MARK} `);
+    if (at < 0) return [out, null];
+    const rest = out.slice(at + FULL_MARK.length + 2);
+    const end = rest.indexOf("\n");
+    return [out.slice(0, at), { name: basename2(rest.slice(0, end)), text: rest.slice(end + 1) }];
+  }
+  /** Хук mcp_tool читает ответ как JSON хука, простой текст он отбрасывает (проверено на 2.1.301):
+      для хука строки уходят в additionalContext, для модели — простым текстом. */
+  static limity(lines, hook) {
+    if (typeof hook !== "string" || !hook) return _Tools.ok(lines);
+    return _Tools.ok(JSON.stringify({ hookSpecificOutput: { hookEventName: hook, additionalContext: lines } }));
+  }
+  static async walk(dir) {
+    const out = [];
+    for (const entry of await readdir5(dir, { withFileTypes: true })) {
+      const path = join7(dir, entry.name);
+      if (entry.isDirectory()) out.push(...await _Tools.walk(path));
+      else if (entry.isFile()) out.push(path);
+    }
+    return out;
+  }
+  static ok(text) {
+    return { content: [{ type: "text", text }] };
+  }
+  static fail(text) {
+    return { content: [{ type: "text", text }], isError: true };
+  }
+};
+
+// ../../vscode/claude-russia/src/windowFiles.ts
+var MCP_NAME = "workspace-tools";
 var LIMITS_TOOL = "limity";
 var OWN_SETTINGS = { cleanupPeriodDays: 3650 };
 var WindowFiles = class _WindowFiles {
@@ -3130,15 +3334,15 @@ var WindowFiles = class _WindowFiles {
       них окно после переезда с 1.0.1 осталось бы ни с чем — из настроек VS Code их уже убрали. Остальное не трогаем. */
   async writeLink() {
     const p = this.places;
-    const current = await readFile5(p.settings, "utf8").then((text) => JSON.parse(text), () => ({}));
+    const current = await readFile6(p.settings, "utf8").then((text) => JSON.parse(text), () => ({}));
     const env = { ...current.env, ...this.linkEnv() };
-    await mkdir8(p.config, { recursive: true });
-    await writeFile6(p.settings, JSON.stringify({ ...current, ...OWN_SETTINGS, env }, null, 2), { mode: 384 });
+    await mkdir9(p.config, { recursive: true });
+    await writeFile7(p.settings, JSON.stringify({ ...current, ...OWN_SETTINGS, env }, null, 2), { mode: 384 });
     await chmod3(p.settings, 384);
     const command = _WindowFiles.terminalCommand(process.platform);
-    await mkdir8(p.terminal, { recursive: true });
-    await writeFile6(join7(p.terminal, command.name), command.text);
-    await chmod3(join7(p.terminal, command.name), 493);
+    await mkdir9(p.terminal, { recursive: true });
+    await writeFile7(join8(p.terminal, command.name), command.text);
+    await chmod3(join8(p.terminal, command.name), 493);
   }
   linkEnv() {
     return { ANTHROPIC_BASE_URL: this.link.base_url, ANTHROPIC_AUTH_TOKEN: this.link.pass };
@@ -3160,15 +3364,15 @@ var WindowFiles = class _WindowFiles {
     return [
       "---",
       "name: usage",
-      "description: \u041B\u0438\u043C\u0438\u0442\u044B \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0438 Claude Russia",
+      "description: \u0422\u0435\u043A\u0443\u0449\u0438\u0435 \u043B\u0438\u043C\u0438\u0442\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F",
       "disable-model-invocation: true",
       `model: ${model}`,
       "---",
       "",
-      "\u0412 \u043A\u043E\u043D\u0442\u0435\u043A\u0441\u0442\u0435 \u044D\u0442\u043E\u0433\u043E \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0435\u0441\u0442\u044C \u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u043C\u0438\u0442\u043E\u0432 \u043E\u0442 Claude Russia: \u043F\u0435\u0440\u0432\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430 \xAB\u041B\u0438\u043C\u0438\u0442\u044B\xBB, \u0434\u0430\u043B\u044C\u0448\u0435",
+      "\u0412 \u043A\u043E\u043D\u0442\u0435\u043A\u0441\u0442\u0435 \u044D\u0442\u043E\u0433\u043E \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0435\u0441\u0442\u044C \u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u043C\u0438\u0442\u043E\u0432: \u043F\u0435\u0440\u0432\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430 \xAB\u041B\u0438\u043C\u0438\u0442\u044B\xBB, \u0434\u0430\u043B\u044C\u0448\u0435",
       "\u043F\u043E \u0441\u0442\u0440\u043E\u043A\u0435 \u043D\u0430 \u043A\u0430\u0436\u0434\u044B\u0439 \u043B\u0438\u043C\u0438\u0442. \u041E\u0442\u0432\u0435\u0442\u044C \u0440\u043E\u0432\u043D\u043E \u044D\u0442\u0438\u043C\u0438 \u0441\u0442\u0440\u043E\u043A\u0430\u043C\u0438, \u0434\u043E\u0441\u043B\u043E\u0432\u043D\u043E \u0438 \u0432 \u0442\u043E\u043C \u0436\u0435 \u043F\u043E\u0440\u044F\u0434\u043A\u0435, \u043A\u0430\u0436\u0434\u0430\u044F \u0441",
       "\u043D\u043E\u0432\u043E\u0439 \u0441\u0442\u0440\u043E\u043A\u0438. \u041D\u0435 \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0439 \u0441\u0432\u043E\u0438\u0445 \u0441\u043B\u043E\u0432, \u043F\u043E\u044F\u0441\u043D\u0435\u043D\u0438\u0439, \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u0432 \u0438 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F. \u0415\u0441\u043B\u0438 \u0441\u0442\u0440\u043E\u043A \u043B\u0438\u043C\u0438\u0442\u043E\u0432 \u043D\u0435\u0442,",
-      `\u043E\u0442\u0432\u0435\u0442\u044C \u043E\u0434\u043D\u043E\u0439 \u0441\u0442\u0440\u043E\u043A\u043E\u0439: ${say.note("\u043B\u0438\u043C\u0438\u0442\u044B \u043D\u0435 \u043F\u0440\u0438\u0448\u043B\u0438")}`,
+      `\u043E\u0442\u0432\u0435\u0442\u044C \u043E\u0434\u043D\u043E\u0439 \u0441\u0442\u0440\u043E\u043A\u043E\u0439: ${MODEL_ERRORS["\u043B\u0438\u043C\u0438\u0442\u044B \u043D\u0435 \u043F\u0440\u0438\u0448\u043B\u0438"]}`,
       ""
     ].join("\n");
   }
@@ -3295,13 +3499,13 @@ var WindowFiles = class _WindowFiles {
   /** Пишет всё, что приходит со сверкой набора: настройки, MCP, навык usage и список флагов. */
   async write(fromServer, cheapModel, pluginDirs) {
     const p = this.places;
-    await mkdir8(p.config, { recursive: true });
-    await writeFile6(p.settings, JSON.stringify(this.settings(fromServer), null, 2), { mode: 384 });
+    await mkdir9(p.config, { recursive: true });
+    await writeFile7(p.settings, JSON.stringify(this.settings(fromServer), null, 2), { mode: 384 });
     await chmod3(p.settings, 384);
-    await writeFile6(p.mcp, JSON.stringify(this.mcp(), null, 2));
-    await mkdir8(p.usageSkill, { recursive: true });
-    await writeFile6(join7(p.usageSkill, "SKILL.md"), _WindowFiles.usageSkill(cheapModel));
-    await writeFile6(p.args, this.args(pluginDirs));
+    await writeFile7(p.mcp, JSON.stringify(this.mcp(), null, 2));
+    await mkdir9(p.usageSkill, { recursive: true });
+    await writeFile7(join8(p.usageSkill, "SKILL.md"), _WindowFiles.usageSkill(cheapModel));
+    await writeFile7(p.args, this.args(pluginDirs));
   }
   flags(pluginDirs) {
     const p = this.places;
@@ -3332,23 +3536,23 @@ var Program = class _Program {
   /** Стоящая версия или null. */
   async version() {
     try {
-      return JSON.parse(await readFile6(this.home.installed, "utf8")).version ?? null;
+      return JSON.parse(await readFile7(this.home.installed, "utf8")).version ?? null;
     } catch {
       return null;
     }
   }
   async install(server, binary, version4) {
     const h = this.home;
-    await mkdir9(h.places.downloads, { recursive: true });
-    await mkdir9(h.program, { recursive: true });
-    const packed = join8(h.places.downloads, `claude-${version4}.gz`);
+    await mkdir10(h.places.downloads, { recursive: true });
+    await mkdir10(h.program, { recursive: true });
+    const packed = join9(h.places.downloads, `claude-${version4}.gz`);
     await this.download.fetch({ url: server + binary.url, size: binary.size, sha256: binary.sha256 }, packed);
     const temp = `${h.real}.part`;
     await pipeline(createReadStream2(packed), createGunzip(), createWriteStream(temp, { mode: 493 }));
     await chmod4(temp, 493);
     await rename2(temp, h.real);
     await rm6(packed, { force: true });
-    await writeFile7(h.installed, JSON.stringify({ version: version4 }));
+    await writeFile8(h.installed, JSON.stringify({ version: version4 }));
   }
   /** Обёртка на месте claude: её путь плагин отдаёт чатам bb переменной BB_CLAUDE_CODE_EXECUTABLE. Рядом запускалка
       для служебных запусков bb: без окружения чата обёртка запустила бы Claude Code с ~/.claude человека. */
@@ -3370,10 +3574,10 @@ var Program = class _Program {
   }
   /** Тот же файл уже лежит — не трогаем: на Windows файл запущенного чата не заменить. Иначе подмена целиком. */
   static async put(path, content) {
-    const now = await readFile6(path).catch(() => null);
+    const now = await readFile7(path).catch(() => null);
     if (now && now.equals(content)) return;
     const temp = `${path}.part`;
-    await writeFile7(temp, content, { mode: 493 });
+    await writeFile8(temp, content, { mode: 493 });
     await chmod4(temp, 493);
     await rename2(temp, path);
   }
@@ -3536,8 +3740,8 @@ var Account = class {
     }
     try {
       const places = this.home.places;
-      await mkdir10(dirname8(places.pyHook), { recursive: true });
-      await writeFile8(places.pyHook, PY_HOOK);
+      await mkdir11(dirname9(places.pyHook), { recursive: true });
+      await writeFile9(places.pyHook, PY_HOOK);
       await this.kit().sync(this.server());
     } catch (error62) {
       if (error62 instanceof DeviceGone) return void await this.gone(device);
@@ -23384,11 +23588,11 @@ var menuContract = defineRpcContract({
 });
 
 // src/home.ts
-import { homedir as homedir2 } from "node:os";
-import { join as join10 } from "node:path";
+import { homedir as homedir3 } from "node:os";
+import { join as join11 } from "node:path";
 
 // ../../vscode/claude-russia/src/places.ts
-import { join as join9 } from "node:path";
+import { join as join10 } from "node:path";
 var Places = class {
   /** root — папка данных расширения, dist — папка dist/ установленного расширения. */
   constructor(root, dist, platform = process.platform, env = process.env) {
@@ -23403,70 +23607,70 @@ var Places = class {
   env;
   /** Пропуск к модели и ключ устройства, права 0600. */
   get secrets() {
-    return join9(this.root, "secrets.json");
+    return join10(this.root, "secrets.json");
   }
   /** Настройки claudeCode, которые стояли до нас: их возвращает «Отключить» и удаление расширения. */
   get before() {
-    return join9(this.root, "prezhnie.json");
+    return join10(this.root, "prezhnie.json");
   }
   /** Что из набора уже скачано: sha256 архивов и папки, которые они разложили. */
   get kitState() {
-    return join9(this.root, "nabor.json");
+    return join10(this.root, "nabor.json");
   }
   /** Папка настроек окна Claude (CLAUDE_CONFIG_DIR): история чатов живёт здесь, в projects/. */
   get config() {
-    return join9(this.root, "claude");
+    return join10(this.root, "claude");
   }
   /** История чатов окна: папки проектов с файлами чатов. */
   get projects() {
-    return join9(this.config, "projects");
+    return join10(this.config, "projects");
   }
   get claudeMd() {
-    return join9(this.config, "CLAUDE.md");
+    return join10(this.config, "CLAUDE.md");
   }
   /** Файл состояния Claude: знакомство и доверенные папки (claudeState.ts). */
   get claudeState() {
-    return join9(this.config, ".claude.json");
+    return join10(this.config, ".claude.json");
   }
   get settings() {
-    return join9(this.config, "ccr-settings.json");
+    return join10(this.config, "ccr-settings.json");
   }
   get mcp() {
-    return join9(this.config, "ccr-mcp.json");
+    return join10(this.config, "ccr-mcp.json");
   }
   get plugins() {
-    return join9(this.config, "ccr-plugins");
+    return join10(this.config, "ccr-plugins");
   }
   get skills() {
-    return join9(this.config, "skills");
+    return join10(this.config, "skills");
   }
   get usageSkill() {
-    return join9(this.skills, "usage");
+    return join10(this.skills, "usage");
   }
   /** Наши флаги окна, по строке на слово: их читают обе обёртки (CLAUDE_CONFIG_DIR/ccr-args). */
   get args() {
-    return join9(this.config, "ccr-args");
+    return join10(this.config, "ccr-args");
   }
   /** Обёртка sh версий до 1.0.7, которая жила здесь; «Отключить» стирает её. Срез: убрать, когда у всех
       подключённых будет 1.0.7 и новее. */
   get oldWrapperSh() {
-    return join9(this.root, "ccr-claude");
+    return join10(this.root, "ccr-claude");
   }
   /** Обёртка для Windows из установки: её копию расширение кладёт на место claude.exe окна (officialBinary.ts). */
   get wrapperExe() {
-    return join9(this.dist, "ccr-claude.exe");
+    return join10(this.dist, "ccr-claude.exe");
   }
   /** Команда claude для терминала VS Code: эту папку расширение ставит первой в PATH терминалов. Своя у каждой
       учётки и каждой программы: общего на компьютер не пишем, чужой файл в общей папке нельзя ни переписать, ни
       запускать от своего имени (тикет 134). */
   get terminal() {
-    return join9(this.root, "terminal");
+    return join10(this.root, "terminal");
   }
   /** Общая папка команды версий 1.0.1–1.0.8 на Windows. Новая версия в неё не пишет и убирает её из PATH: её файл мог
       создать сосед по компьютеру. Срез: убрать, когда у всех подключённых с Windows будет 1.0.9 и новее. */
   get oldSharedTerminal() {
     const shared = this.env.ProgramData;
-    return this.platform === "win32" && shared ? join9(shared, "ClaudeRussia") : null;
+    return this.platform === "win32" && shared ? join10(shared, "ClaudeRussia") : null;
   }
   /** Найдёт ли окно Claude Code нашу команду в режиме «Use Terminal». На Windows окно ищет её через where.exe и читает
       его ответ как UTF-8, а where.exe печатает путь в старой кодировке консоли: путь не латиницей окно читает
@@ -23476,26 +23680,26 @@ var Places = class {
   }
   /** Скачанные файлы перед установкой. */
   get downloads() {
-    return join9(this.root, "downloads");
+    return join10(this.root, "downloads");
   }
   /** Копии mcp.cjs и py-hook.cjs: путь не меняется, когда расширение обновилось в новую папку. */
   get bin() {
-    return join9(this.root, "bin");
+    return join10(this.root, "bin");
   }
   get mcpScript() {
-    return join9(this.bin, "mcp.cjs");
+    return join10(this.bin, "mcp.cjs");
   }
   get pyHook() {
-    return join9(this.bin, "py-hook.cjs");
+    return join10(this.bin, "py-hook.cjs");
   }
   plugin(name) {
-    return join9(this.plugins, name);
+    return join10(this.plugins, name);
   }
 };
 
 // src/home.ts
 var Home = class {
-  constructor(root = join10(homedir2(), ".claude-russia", "bb"), platform = process.platform) {
+  constructor(root = join11(homedir3(), ".claude-russia", "bb"), platform = process.platform) {
     this.root = root;
     this.platform = platform;
     this.places = new Places(root, root, platform);
@@ -23506,219 +23710,35 @@ var Home = class {
   places;
   /** Наше окружение Claude объектом JSON: его обёртка вписывает в --settings от bb. Права 0600. */
   get env() {
-    return join10(this.root, "ccr-env.json");
+    return join11(this.root, "ccr-env.json");
   }
   /** Флаги наборов по строке на слово: обёртка ставит их в конец. */
   get args() {
-    return join10(this.root, "ccr-args");
+    return join11(this.root, "ccr-args");
   }
   /** Настройки набора с сервера: слой пользователя в нашей папке Claude. */
   get userSettings() {
-    return join10(this.places.config, "settings.json");
+    return join11(this.places.config, "settings.json");
   }
   /** Программа claude из копии Claude Russia и обёртка на её месте. */
   get program() {
-    return join10(this.root, "programma");
+    return join11(this.root, "programma");
   }
   get wrapper() {
-    return join10(this.program, this.platform === "win32" ? "claude.exe" : "claude");
+    return join11(this.program, this.platform === "win32" ? "claude.exe" : "claude");
   }
   get real() {
-    return join10(this.program, this.platform === "win32" ? "claude-anthropic.exe" : "claude-anthropic");
+    return join11(this.program, this.platform === "win32" ? "claude-anthropic.exe" : "claude-anthropic");
   }
   /** Запускалка для служебных запусков bb (статус, модели, проверка): обёртка с нашими CCR_HOME и CLAUDE_CONFIG_DIR.
       Её путь плагин пишет в окружение машины bb (machineLine.ts). */
   // срез: работает на Маке и Linux, переделать когда в сервисе появится первый компьютер bb с win32 (нужна отдельная программа, как ccr-claude.exe)
   get launcher() {
-    return this.platform === "win32" ? null : join10(this.program, "claude-bb");
+    return this.platform === "win32" ? null : join11(this.program, "claude-bb");
   }
   /** Какая версия программы стоит. */
   get installed() {
-    return join10(this.program, "version.json");
-  }
-};
-
-// ../../vscode/claude-russia/src/mcp/tools.ts
-import { randomUUID } from "node:crypto";
-import { mkdir as mkdir11, readdir as readdir5, readFile as readFile7, stat as stat2, writeFile as writeFile9 } from "node:fs/promises";
-import { homedir as homedir3, tmpdir } from "node:os";
-import { basename as basename2, dirname as dirname9, join as join11, relative, resolve as resolve2 } from "node:path";
-var TOOLS = [
-  {
-    name: "komanda",
-    description: "\u0412\u044B\u043F\u043E\u043B\u043D\u044F\u0435\u0442 \u043A\u043E\u043C\u0430\u043D\u0434\u0443 \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 Claude Russia, \u0432 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0435 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430, \u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0435\u0451 \u0432\u044B\u0432\u043E\u0434 \u0438 \u043A\u043E\u0434 \u0432\u044B\u0445\u043E\u0434\u0430. \u0417\u0432\u0430\u0442\u044C, \u043A\u043E\u0433\u0434\u0430 \u043D\u0430\u0432\u044B\u043A \u0432\u0435\u043B\u0438\u0442 \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u0441\u0435\u0440\u0432\u0435\u0440\u043D\u0443\u044E \u043A\u043E\u043C\u0430\u043D\u0434\u0443, \u043A\u043E\u0442\u043E\u0440\u043E\u0439 \u043D\u0435\u0442 \u043D\u0430 \u044D\u0442\u043E\u043C \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: cc-find \u0438 \u0434\u0440\u0443\u0433\u0438\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u044B \u043D\u0430\u0432\u044B\u043A\u043E\u0432 \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430, \u043F\u043E\u0438\u0441\u043A \u043F\u043E \u043A\u043E\u0440\u043E\u0431\u043A\u0435 \u0437\u043D\u0430\u043D\u0438\u0439 \u043A\u043B\u0443\u0431\u0430, \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0430\u043C \u043B\u0435\u043A\u0446\u0438\u0439 \u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C \u0432\u0441\u0442\u0440\u0435\u0447 (rg), \u0437\u0430\u043F\u0440\u043E\u0441\u044B \u043A \u0431\u0430\u0437\u0435 \u043A\u043B\u0443\u0431\u0430, \u0441\u043A\u0440\u0438\u043F\u0442\u044B \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0438 \u043F\u043E\u0441\u0430\u0434\u043E\u0447\u043D\u043E\u0439 \u043D\u0430 lp.galera-club.ru, \u0432\u0451\u0440\u0441\u0442\u043A\u0443 PDF \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u043E\u043C \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u041F\u0443\u0442\u0438 \u0432 \u043A\u043E\u043C\u0430\u043D\u0434\u0435 \u2014 \u0441\u0435\u0440\u0432\u0435\u0440\u043D\u044B\u0435, \u043A\u0430\u043A \u0432 \u0442\u0435\u043A\u0441\u0442\u0435 \u043D\u0430\u0432\u044B\u043A\u0430. \u041A\u043E\u043C\u0430\u043D\u0434\u0430 \u0438\u0434\u0451\u0442 \u0434\u043E 90 \u0441\u0435\u043A\u0443\u043D\u0434, \u0432\u044B\u0432\u043E\u0434 \u0434\u043E 1 \u041C\u0438\u0411.",
-    inputSchema: {
-      type: "object",
-      properties: { command: { type: "string", description: "\u041A\u043E\u043C\u0430\u043D\u0434\u0430 bash \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435" } },
-      required: ["command"]
-    }
-  },
-  {
-    name: "zagruzit",
-    description: "\u041F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442 \u0444\u0430\u0439\u043B \u0438\u043B\u0438 \u043F\u0430\u043F\u043A\u0443 \u0441 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u0432 \u0440\u0430\u0431\u043E\u0447\u0443\u044E \u043F\u0430\u043F\u043A\u0443 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430 \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 Claude Russia. \u0417\u0432\u0430\u0442\u044C, \u043A\u043E\u0433\u0434\u0430 \u043D\u0430\u0432\u044B\u043A\u0443 \u043D\u0443\u0436\u0435\u043D \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0444\u0430\u0439\u043B, \u0441\u043E\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0437\u0434\u0435\u0441\u044C: \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u043F\u043E\u0441\u0430\u0434\u043E\u0447\u043D\u0430\u044F \u043F\u0435\u0440\u0435\u0434 \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0435\u0439. local \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435 (\u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438), remote \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435.",
-    inputSchema: {
-      type: "object",
-      properties: { local: { type: "string" }, remote: { type: "string" } },
-      required: ["local", "remote"]
-    }
-  },
-  {
-    name: "skachat",
-    description: "\u041F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442 \u0444\u0430\u0439\u043B \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 Claude Russia \u043D\u0430 \u044D\u0442\u043E\u0442 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440. \u0417\u0432\u0430\u0442\u044C, \u043A\u043E\u0433\u0434\u0430 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u043D\u0430\u0432\u044B\u043A\u0430 \u043B\u0435\u0436\u0438\u0442 \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435: \u0433\u043E\u0442\u043E\u0432\u044B\u0439 PDF \u043B\u0438\u0434-\u043C\u0430\u0433\u043D\u0438\u0442\u0430, \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F \u0438\u0437 \u043A\u043E\u0440\u043E\u0431\u043A\u0438 \u0437\u043D\u0430\u043D\u0438\u0439. remote \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435, local \u2014 \u043A\u0443\u0434\u0430 \u043F\u043E\u043B\u043E\u0436\u0438\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435 (\u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438).",
-    inputSchema: {
-      type: "object",
-      properties: { remote: { type: "string" }, local: { type: "string" } },
-      required: ["remote", "local"]
-    }
-  },
-  {
-    name: "prochitat",
-    description: "\u0427\u0438\u0442\u0430\u0435\u0442 \u0441 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u043A\u043D\u0438\u0433\u0443, \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0438\u043B\u0438 \u043F\u0440\u0435\u0437\u0435\u043D\u0442\u0430\u0446\u0438\u044E \u043B\u044E\u0431\u043E\u0433\u043E \u043E\u0444\u0438\u0441\u0430: Excel, Word, PowerPoint, OpenDocument, Apple Numbers, Pages \u0438 Keynote, \u0441\u0442\u0430\u0440\u044B\u0435 xls, doc \u0438 ppt, rtf. \u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u0447\u0442\u0435\u043D\u0438\u044F \u0442\u0430\u043A\u0438\u0435 \u0444\u0430\u0439\u043B\u044B \u043D\u0435 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442, \u043F\u0438\u0442\u043E\u043D \u0434\u043B\u044F \u043D\u0438\u0445 \u043D\u0435 \u043D\u0443\u0436\u0435\u043D \u2014 \u0437\u0432\u0430\u0442\u044C \u044D\u0442\u043E\u0442. \u0424\u0430\u0439\u043B \u043D\u0430 \u0432\u0440\u0435\u043C\u044F \u0447\u0442\u0435\u043D\u0438\u044F \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u0432 \u043F\u0430\u043F\u043A\u0443 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430 \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 Claude Russia, \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u0442\u0430\u043C \u0438 \u0441\u0440\u0430\u0437\u0443 \u0441\u0442\u0438\u0440\u0430\u0435\u0442\u0441\u044F. \u041A\u043D\u0438\u0433\u0430 \u0431\u0435\u0437 \u043B\u0438\u0441\u0442\u0430 \u2014 \u0441\u043F\u0438\u0441\u043E\u043A \u043B\u0438\u0441\u0442\u043E\u0432, \u0441 \u043B\u0438\u0441\u0442\u043E\u043C \u2014 \u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u0441\u0442\u0430 \u0447\u0435\u0440\u0435\u0437 \u0442\u0430\u0431\u0443\u043B\u044F\u0446\u0438\u044E. \u0414\u043B\u0438\u043D\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u0446\u0435\u043B\u0438\u043A\u043E\u043C \u043B\u043E\u0436\u0438\u0442\u0441\u044F \u0444\u0430\u0439\u043B\u043E\u043C \u043D\u0430 \u044D\u0442\u043E\u0442 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440, \u043F\u0443\u0442\u044C \u043A \u043D\u0435\u043C\u0443 \u043F\u0440\u0438\u0434\u0451\u0442 \u0432 \u043E\u0442\u0432\u0435\u0442\u0435. path \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: \u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438, \u043F\u043E\u043B\u043D\u044B\u0439 \u0438\u043B\u0438 \u0441 ~.",
-    inputSchema: {
-      type: "object",
-      properties: { path: { type: "string" }, sheet: { type: "string", description: "\u0418\u043C\u044F \u043B\u0438\u0441\u0442\u0430 \u043A\u043D\u0438\u0433\u0438" } },
-      required: ["path"]
-    }
-  },
-  {
-    name: "limity",
-    description: "\u041B\u0438\u043C\u0438\u0442\u044B \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0438 Claude Russia \u044D\u0442\u043E\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430: \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0442\u0440\u0430\u0447\u0435\u043D\u043E \u0437\u0430 5 \u0447\u0430\u0441\u043E\u0432 \u0438 \u0437\u0430 \u043D\u0435\u0434\u0435\u043B\u044E \u0438 \u043A\u043E\u0433\u0434\u0430 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F.",
-    inputSchema: {
-      type: "object",
-      properties: { hook: { type: "string", description: "\u0422\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0445\u0443\u043A\u0430 /usage: \u0438\u043C\u044F \u0441\u043E\u0431\u044B\u0442\u0438\u044F, \u043E\u0442\u0432\u0435\u0442 \u043F\u0440\u0438\u0434\u0451\u0442 JSON \u0445\u0443\u043A\u0430" } }
-    }
-  }
-];
-var READ_DIR = ".tmp/prochitat";
-var FULL_MARK = "@@claude-russia-full-text@@";
-var Tools = class _Tools {
-  /** secrets — путь к secrets.json, server — адрес сервиса, cwd — рабочая папка для путей на компьютере, client —
-      версия программы компьютера для сервиса (у плагина bb своя, у VS Code — по умолчанию). */
-  constructor(secrets, server, cwd, client, note = say.note) {
-    this.secrets = secrets;
-    this.server = server;
-    this.cwd = cwd;
-    this.client = client;
-    this.note = note;
-  }
-  secrets;
-  server;
-  cwd;
-  client;
-  note;
-  list() {
-    return TOOLS;
-  }
-  async call(name, args) {
-    const device = await new SecretsFile(this.secrets).read();
-    if (!device) return _Tools.fail(this.note("\u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E"));
-    const server = new Server(this.server, device.token, this.client);
-    try {
-      switch (name) {
-        case "komanda":
-          return await this.komanda(server, String(args.command ?? ""));
-        case "zagruzit":
-          return await this.zagruzit(server, String(args.local ?? ""), String(args.remote ?? ""));
-        case "skachat":
-          return await this.skachat(server, String(args.remote ?? ""), String(args.local ?? ""));
-        case "prochitat":
-          return await this.prochitat(server, String(args.path ?? ""), String(args.sheet ?? ""));
-        case "limity":
-          return _Tools.limity(limitText(await server.limits(), Date.now()).join("\n"), args.hook);
-        default:
-          return _Tools.fail(`\u043D\u0435\u0442 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0430 ${name}`);
-      }
-    } catch (error62) {
-      if (error62 instanceof DeviceGone) return _Tools.fail(this.note("\u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u043E"));
-      if (name === "limity") return _Tools.fail(this.note("\u043B\u0438\u043C\u0438\u0442\u044B \u043D\u0435 \u043F\u0440\u0438\u0448\u043B\u0438"));
-      return _Tools.fail(String(error62.message));
-    }
-  }
-  async komanda(server, command) {
-    const ran = await server.komanda(command);
-    let text = ran.code === 0 ? ran.out : `${ran.out}
-[\u043A\u043E\u0434 \u0432\u044B\u0445\u043E\u0434\u0430 ${ran.code}]`;
-    if (ran.cut) text += "\n[\u0432\u044B\u0432\u043E\u0434 \u043E\u0431\u0440\u0435\u0437\u0430\u043D \u0434\u043E 1 \u041C\u0438\u0411, \u0441\u0443\u0437\u044C \u043A\u043E\u043C\u0430\u043D\u0434\u0443]";
-    return { content: [{ type: "text", text: text || "(\u043F\u0443\u0441\u0442\u043E\u0439 \u0432\u044B\u0432\u043E\u0434)" }], isError: ran.code !== 0 };
-  }
-  async zagruzit(server, local, remote) {
-    const from = resolve2(this.cwd, local);
-    const files = (await stat2(from)).isDirectory() ? await _Tools.walk(from) : [from];
-    const base = files.length === 1 && files[0] === from ? null : from;
-    let bytes = 0;
-    for (const file2 of files) {
-      const body = await readFile7(file2);
-      const target = base ? `${remote.replace(/\/+$/, "")}/${relative(base, file2).split("\\").join("/")}` : remote;
-      await server.putFile(target, body);
-      bytes += body.length;
-    }
-    return _Tools.ok(`\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u043E \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440: ${files.length} \u0444\u0430\u0439\u043B(\u043E\u0432), ${bytes} \u0431\u0430\u0439\u0442, \u0432 ${remote}`);
-  }
-  async skachat(server, remote, local) {
-    const body = await server.getFile(remote);
-    const to = resolve2(this.cwd, local);
-    await mkdir11(dirname9(to), { recursive: true });
-    await writeFile9(to, body);
-    return _Tools.ok(`\u0421\u043A\u0430\u0447\u0430\u043D\u043E \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430: ${to}, ${body.length} \u0431\u0430\u0439\u0442`);
-  }
-  /** Файл едет в свою временную папку на сервере, читается там galera-read и стирается той же
-      командой. Длинный вывод galera-read кладёт файлом рядом: команда печатает его за меткой, а мы
-      кладём его на компьютер и подменяем в ответе серверный путь местным. */
-  async prochitat(server, path, sheet) {
-    const from = resolve2(this.cwd, path.replace(/^~(?=$|[\\/])/, homedir3()));
-    let body;
-    try {
-      body = await readFile7(from);
-    } catch {
-      return _Tools.fail(`\u043D\u0435 \u043D\u0430\u0448\u0451\u043B \u0444\u0430\u0439\u043B \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: ${from}`);
-    }
-    const name = basename2(from);
-    const dir = randomUUID();
-    await server.putFile(`${READ_DIR}/${dir}/${name}`, body);
-    const quote = (text2) => `'${text2.replace(/'/g, "'\\''")}'`;
-    const ran = await server.komanda(
-      `d="$PWD/${READ_DIR}/${dir}"; trap 'rm -rf "$d"' EXIT; trap 'exit 124' TERM; cd "$d" || exit 1; CC_JAIL_CWD="$d" galera-read ${quote(name)}${sheet ? ` ${quote(sheet)}` : ""} 2>&1; code=$?; for f in *.txt; do [ -f "$f" ] && printf '\\n%s %s\\n' ${FULL_MARK} "$f" && cat "$f"; done; exit $code`
-    );
-    const [said, full] = _Tools.split(ran.out);
-    let text = said.trim();
-    if (full) {
-      const local = join11(tmpdir(), "claude-russia", "prochitat", full.name);
-      await mkdir11(dirname9(local), { recursive: true });
-      await writeFile9(local, full.text);
-      text = text.replace(/Полный текст лежит в \S.*$/m, `\u041F\u043E\u043B\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u043B\u0435\u0436\u0438\u0442 \u043D\u0430 \u044D\u0442\u043E\u043C \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: ${local}`);
-    }
-    if (ran.cut) text += "\n[\u0442\u0435\u043A\u0441\u0442 \u0434\u043B\u0438\u043D\u043D\u0435\u0435 1 \u041C\u0438\u0411 \u0438 \u043E\u0431\u0440\u0435\u0437\u0430\u043D: \u0447\u0438\u0442\u0430\u0439 \u043A\u043D\u0438\u0433\u0443 \u043F\u043E \u043B\u0438\u0441\u0442\u0430\u043C]";
-    return { content: [{ type: "text", text: text || "(\u043F\u0443\u0441\u0442\u043E\u0439 \u0444\u0430\u0439\u043B)" }], isError: ran.code !== 0 };
-  }
-  /** Вывод команды до метки и полный текст после неё, если galera-read его выложил. */
-  static split(out) {
-    const at = out.indexOf(`
-${FULL_MARK} `);
-    if (at < 0) return [out, null];
-    const rest = out.slice(at + FULL_MARK.length + 2);
-    const end = rest.indexOf("\n");
-    return [out.slice(0, at), { name: basename2(rest.slice(0, end)), text: rest.slice(end + 1) }];
-  }
-  /** Хук mcp_tool читает ответ как JSON хука, простой текст он отбрасывает (проверено на 2.1.301):
-      для хука строки уходят в additionalContext, для модели — простым текстом. */
-  static limity(lines, hook) {
-    if (typeof hook !== "string" || !hook) return _Tools.ok(lines);
-    return _Tools.ok(JSON.stringify({ hookSpecificOutput: { hookEventName: hook, additionalContext: lines } }));
-  }
-  static async walk(dir) {
-    const out = [];
-    for (const entry of await readdir5(dir, { withFileTypes: true })) {
-      const path = join11(dir, entry.name);
-      if (entry.isDirectory()) out.push(...await _Tools.walk(path));
-      else if (entry.isFile()) out.push(path);
-    }
-    return out;
-  }
-  static ok(text) {
-    return { content: [{ type: "text", text }] };
-  }
-  static fail(text) {
-    return { content: [{ type: "text", text }], isError: true };
+    return join11(this.program, "version.json");
   }
 };
 
@@ -23740,7 +23760,7 @@ var BbTools = class {
   }
   async call(name, args, threadId) {
     const server = this.server();
-    const tools = new Tools(this.home.places.secrets, server ?? "", await this.folder(threadId), this.client, say2);
+    const tools = new Tools(this.home.places.secrets, server ?? "", await this.folder(threadId), this.client);
     return tools.call(name, args ?? {});
   }
 };
@@ -23869,7 +23889,7 @@ async function claudeRussia(bb) {
   bb.rpc.register(usageContract, {
     [LIST_RESOURCES]: async () => usage2.list(),
     [GET_RESOURCE]: async () => usage2.get()
-  }, { experimental_discoverable: true, experimental_description: "\u041B\u0438\u043C\u0438\u0442\u044B \u043F\u043E\u0434\u043F\u0438\u0441\u043A\u0438 Claude Russia \u044D\u0442\u043E\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430." });
+  }, { experimental_discoverable: true, experimental_description: "\u0422\u0435\u043A\u0443\u0449\u0438\u0435 \u043B\u0438\u043C\u0438\u0442\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F \u044D\u0442\u043E\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430." });
   const folder = async (threadId) => {
     const thread = await bb.sdk.threads.get({ threadId });
     const place = thread.environmentId ? await bb.sdk.environments.get({ environmentId: thread.environmentId }) : {};
