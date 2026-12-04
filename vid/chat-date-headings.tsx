@@ -1,6 +1,6 @@
 // Заголовки дат в списке чатов, по нажатию период сворачивается. Своих групп по датам у bb нет (get-bb/bb#4809), когда появятся, этот файл удаляется.
 // Заголовок это своя кнопка между строками bb, а свёрнутую строку прячет стиль по метке: строки bb остаются на своих местах.
-import { experimental_useSidebarThreads as useSidebarThreads, type PluginSidebarThread, useBbContext } from "@get-bb/plugin-sdk/app";
+import { experimental_useSidebarThreads as useSidebarThreads, type PluginSidebarThread } from "@get-bb/plugin-sdk/app";
 import { useEffect, useState } from "react";
 
 const ROWS = '[data-sidebar-visibility-group="threads"] [data-sidebar-windowed-item]';
@@ -22,7 +22,7 @@ const PERIODS = [
   { label: "Раньше", lastDay: Number.POSITIVE_INFINITY },
 ];
 
-type DatedThread = Pick<PluginSidebarThread, "id" | "parentThreadId" | "status" | "latestAttentionAt" | "isUnread" | "hasPendingInteraction">;
+type DatedThread = Pick<PluginSidebarThread, "id" | "status" | "latestAttentionAt">;
 type Period = { label: string; rows: HTMLElement[] };
 
 /** Раскладывает чаты по периодам так же, как bb их сортирует: сначала работающие, потом по последнему событию. */
@@ -82,7 +82,6 @@ export class CollapsedPeriods {
 /** Держит кнопку периода над первой строкой периода и прячет свёрнутые строки, пока bb пересоздаёт строки и меняется день. */
 export class DateHeadings {
   private threads = new Map<string, DatedThread>();
-  private openThreadId: string | null = null;
   private readonly buttons = new Map<string, HTMLButtonElement>();
   private observer: MutationObserver | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -94,9 +93,8 @@ export class DateHeadings {
     private readonly collapsed: CollapsedPeriods = new CollapsedPeriods(),
   ) {}
 
-  update(threads: readonly DatedThread[], openThreadId: string | null = null): void {
+  update(threads: readonly DatedThread[]): void {
     this.threads = new Map(threads.map((thread) => [thread.id, thread]));
-    this.openThreadId = openThreadId;
     this.schedule();
   }
 
@@ -122,10 +120,9 @@ export class DateHeadings {
   refresh(): void {
     const rows = this.rows();
     const periods = this.periods(rows);
-    const attention = this.chatsNeedingAttention();
     const hidden = new Set<HTMLElement>();
     for (const period of periods) {
-      const hiding = this.collapsed.has(period.label) ? period.rows.filter((row) => !attention.has(this.threadId(row))) : [];
+      const hiding = this.collapsed.has(period.label) ? period.rows : [];
       for (const row of hiding) hidden.add(row);
       this.drawHeading(period, hiding.length);
     }
@@ -164,20 +161,6 @@ export class DateHeadings {
       periods.at(-1)?.rows.push(row);
     }
     return periods;
-  }
-
-  /** Такой чат свёрнутый период не прячет: он работает, ждёт ответа, не прочитан или открыт. Родитель остаётся ради вложенного. */
-  private chatsNeedingAttention(): Set<string> {
-    const ids = new Set<string>();
-    for (const thread of this.threads.values()) {
-      if (thread.status !== "active" && !thread.isUnread && !thread.hasPendingInteraction && thread.id !== this.openThreadId) continue;
-      let id: string | null = thread.id;
-      while (id !== null && !ids.has(id)) {
-        ids.add(id);
-        id = this.threads.get(id)?.parentThreadId ?? null;
-      }
-    }
-    return ids;
   }
 
   /** Пишем только разницу: наблюдатель видит и наши правки, и лишняя запись крутила бы пересчёт без конца. */
@@ -224,12 +207,11 @@ export class DateHeadings {
 
 export function ChatDateHeadings() {
   const { threads } = useSidebarThreads();
-  const openThreadId = useBbContext().threadId ?? null;
   const [headings] = useState(() => new DateHeadings(document.body));
   useEffect(() => {
     headings.start();
     return () => headings.stop();
   }, [headings]);
-  useEffect(() => headings.update(threads, openThreadId), [headings, threads, openThreadId]);
+  useEffect(() => headings.update(threads), [headings, threads]);
   return null;
 }

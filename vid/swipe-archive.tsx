@@ -15,7 +15,10 @@ const THREAD_ID = "data-sidebar-thread-id";
 const SWIPE = "data-vid-swipe";
 const SHIFT = "--vid-swipe-shift";
 const NO_DRAWER_DRAG = "data-vaul-no-drag";
-const ARCHIVE_ONLY: PluginThreadActionsOptions = { keys: ["bb--core/archive"] };
+const CLOSE_ACTION_ID = "zakrytie/close";
+const CORE_ARCHIVE_ID = "bb--core/archive";
+const ARCHIVE_OPTIONS: PluginThreadActionsOptions = { keys: [CLOSE_ACTION_ID, CORE_ARCHIVE_ID] };
+const SWIPE_RESULT_EVENT = "bb-swipe-archive-result";
 const DECIDE_PX = 10;
 // Сколько строки протянуть до архива: владелец 15 ноября 2026 попросил тянуть вдвое меньше половины.
 const READY_SHARE = 0.25;
@@ -47,6 +50,8 @@ export class SwipeArchive {
   private swallowClick = false;
   /** Строки, которые возвращаются на место или ждут архива, и таймер каждой. */
   private readonly settling = new Map<HTMLElement, number>();
+  /** Строки, ожидающие итога действия архивации, по идентификатору чата. */
+  private readonly pendingRows = new Map<HTMLElement, string>();
 
   constructor(private readonly archive: Archive) {}
 
@@ -56,6 +61,7 @@ export class SwipeArchive {
     window.addEventListener("pointerup", this.onUp, true);
     window.addEventListener("pointercancel", this.onCancel, true);
     window.addEventListener("click", this.onClick, true);
+    window.addEventListener(SWIPE_RESULT_EVENT, this.onSwipeResult);
   }
 
   stop(): void {
@@ -64,9 +70,11 @@ export class SwipeArchive {
     window.removeEventListener("pointerup", this.onUp, true);
     window.removeEventListener("pointercancel", this.onCancel, true);
     window.removeEventListener("click", this.onClick, true);
+    window.removeEventListener(SWIPE_RESULT_EVENT, this.onSwipeResult);
     if (this.touch) this.clear(this.touch.row);
     this.touch = null;
     for (const row of [...this.settling.keys()]) this.clear(row);
+    this.pendingRows.clear();
     this.swallowClick = false;
   }
 
@@ -125,6 +133,17 @@ export class SwipeArchive {
     event.stopImmediatePropagation();
   };
 
+  private readonly onSwipeResult = (event: Event): void => {
+    const detail = (event as CustomEvent<{ threadId?: unknown; archived?: unknown }>).detail;
+    if (typeof detail?.threadId !== "string" || detail.archived !== false) return;
+    for (const [row, threadId] of [...this.pendingRows.entries()]) {
+      if (threadId !== detail.threadId) continue;
+      this.pendingRows.delete(row);
+      this.paint(row, "back", 0);
+      this.later(row, SETTLE_MS, () => this.clear(row));
+    }
+  };
+
   /** Касание кончилось без архива: сдвинутая строка возвращается на место, несдвинутая просто отпускается. */
   private letGo(touch: Touch): void {
     this.touch = null;
@@ -139,10 +158,11 @@ export class SwipeArchive {
     this.touch = null;
     touch.row.removeAttribute(NO_DRAWER_DRAG);
     this.swallowClick = true;
+    this.pendingRows.set(touch.row, touch.threadId);
     this.paint(touch.row, "away", touch.width);
     this.later(touch.row, SETTLE_MS, () => {
       void this.archive(touch.threadId).then((started) => {
-        if (!this.settling.has(touch.row)) return;
+        if (!this.settling.has(touch.row) || !this.pendingRows.has(touch.row)) return;
         if (started) this.waitUntilGone(touch.row, touch.threadId, Date.now());
         else this.clear(touch.row);
       });
@@ -171,6 +191,7 @@ export class SwipeArchive {
   private clear(row: HTMLElement): void {
     window.clearTimeout(this.settling.get(row));
     this.settling.delete(row);
+    this.pendingRows.delete(row);
     row.removeAttribute(SWIPE);
     row.removeAttribute(NO_DRAWER_DRAG);
     row.style.removeProperty(SHIFT);
@@ -192,9 +213,10 @@ interface ArchiveJob {
   done: (started: boolean) => void;
 }
 
-/** Один запуск родного архивирования. Хук действий bb нельзя звать по условию, поэтому каждый чат получает свой компонент на время запуска. */
+/** Один запуск действия архивирования: если подключено действие закрытия, выбирается оно, иначе родной архив bb. */
 function ArchiveRun({ job, onFinish }: { job: ArchiveJob; onFinish: (job: ArchiveJob) => void }) {
-  const archive = useThreadActions(job.target, ARCHIVE_ONLY).at(0);
+  const entries = useThreadActions(job.target, ARCHIVE_OPTIONS);
+  const archive = entries.find((item) => item.key === CLOSE_ACTION_ID) ?? entries.find((item) => item.key === CORE_ARCHIVE_ID);
   const ran = useRef(false);
   useEffect(() => {
     if (ran.current) return;
