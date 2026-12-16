@@ -5,7 +5,7 @@ var __export = (target, all) => {
 };
 
 // package.json
-var version = "1.0.9";
+var version = "1.0.10";
 
 // src/account.ts
 import { existsSync as existsSync3 } from "node:fs";
@@ -56,7 +56,7 @@ import { basename, dirname as dirname2, join } from "node:path";
 import { dirname } from "node:path";
 
 // ../../vscode/claude-russia/package.json
-var version2 = "1.0.13";
+var version2 = "1.0.14";
 
 // ../../vscode/claude-russia/src/server.ts
 var DeviceGone = class extends Error {
@@ -2660,8 +2660,8 @@ import { chmod as chmod2, mkdir as mkdir5, readFile as readFile5, writeFile as w
 import { join as join4 } from "node:path";
 
 // ../../vscode/claude-russia/src/mcp/tools.ts
-import { randomUUID as randomUUID2 } from "node:crypto";
-import { mkdir as mkdir4, readdir as readdir3, readFile as readFile4, stat as stat2, writeFile as writeFile3 } from "node:fs/promises";
+import { randomBytes, randomUUID as randomUUID2 } from "node:crypto";
+import { mkdir as mkdir4, readdir as readdir3, readFile as readFile4, stat as stat2, unlink, writeFile as writeFile3 } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { basename as basename2, dirname as dirname5, join as join3, relative, resolve } from "node:path";
 
@@ -2727,10 +2727,14 @@ var TOOLS = [
   },
   {
     name: "prochitat",
-    description: "\u0427\u0438\u0442\u0430\u0435\u0442 \u0441 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u043E\u0444\u0438\u0441\u043D\u044B\u0435 \u0444\u0430\u0439\u043B\u044B \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u0438 \u0440\u0435\u0434\u043A\u0438\u0445 \u0444\u043E\u0440\u043C\u0430\u0442\u043E\u0432: Word, PowerPoint, OpenDocument, Apple Numbers, Pages \u0438 Keynote, \u0441\u0442\u0430\u0440\u044B\u0435 xls, doc, ppt, rtf \u0438 \u043A\u043D\u0438\u0433\u0438 Excel. \u0414\u043B\u044F \u0441\u0443\u043C\u043C, \u0441\u0432\u0435\u0440\u043E\u043A \u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0431\u043E\u043B\u044C\u0448\u0438\u0445 \u0442\u0430\u0431\u043B\u0438\u0446 Excel/CSV \u0441\u0447\u0438\u0442\u0430\u0439 Python \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E, \u0430 \u043D\u0435 \u0447\u0438\u0442\u0430\u0439 \u0446\u0435\u043B\u0438\u043A\u043E\u043C \u044D\u0442\u0438\u043C \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u043C. \u0424\u0430\u0439\u043B \u043D\u0430 \u0432\u0440\u0435\u043C\u044F \u0447\u0442\u0435\u043D\u0438\u044F \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u0432\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u0443\u044E \u043F\u0430\u043F\u043A\u0443 \u043D\u0430 \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u043C \u0441\u0435\u0440\u0432\u0435\u0440\u0435, \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u0442\u0430\u043C \u0438 \u0441\u0440\u0430\u0437\u0443 \u0441\u0442\u0438\u0440\u0430\u0435\u0442\u0441\u044F. \u041A\u043D\u0438\u0433\u0430 \u0431\u0435\u0437 \u043B\u0438\u0441\u0442\u0430 \u2014 \u0441\u043F\u0438\u0441\u043E\u043A \u043B\u0438\u0441\u0442\u043E\u0432, \u0441 \u043B\u0438\u0441\u0442\u043E\u043C \u2014 \u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u0441\u0442\u0430 \u0447\u0435\u0440\u0435\u0437 \u0442\u0430\u0431\u0443\u043B\u044F\u0446\u0438\u044E. \u0414\u043B\u0438\u043D\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u0446\u0435\u043B\u0438\u043A\u043E\u043C \u043B\u043E\u0436\u0438\u0442\u0441\u044F \u0444\u0430\u0439\u043B\u043E\u043C \u043D\u0430 \u044D\u0442\u043E\u0442 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440, \u043F\u0443\u0442\u044C \u043A \u043D\u0435\u043C\u0443 \u043F\u0440\u0438\u0434\u0451\u0442 \u0432 \u043E\u0442\u0432\u0435\u0442\u0435. path \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: \u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438, \u043F\u043E\u043B\u043D\u044B\u0439 \u0438\u043B\u0438 \u0441 ~.",
+    description: "\u0427\u0438\u0442\u0430\u0435\u0442 \u0441 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u043E\u0444\u0438\u0441\u043D\u044B\u0435 \u0444\u0430\u0439\u043B\u044B \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u0438 \u0440\u0435\u0434\u043A\u0438\u0445 \u0444\u043E\u0440\u043C\u0430\u0442\u043E\u0432: Word, PowerPoint, OpenDocument, Apple Numbers, Pages \u0438 Keynote, \u0441\u0442\u0430\u0440\u044B\u0435 xls, doc, ppt, rtf \u0438 \u043A\u043D\u0438\u0433\u0438 Excel. \u0414\u043B\u044F \u0441\u0443\u043C\u043C, \u0441\u0432\u0435\u0440\u043E\u043A \u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0431\u043E\u043B\u044C\u0448\u0438\u0445 \u0442\u0430\u0431\u043B\u0438\u0446 Excel/CSV \u0441\u0447\u0438\u0442\u0430\u0439 Python \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E, \u0430 \u043D\u0435 \u0447\u0438\u0442\u0430\u0439 \u0446\u0435\u043B\u0438\u043A\u043E\u043C \u044D\u0442\u0438\u043C \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u043C. \u0424\u0430\u0439\u043B \u043D\u0430 \u0432\u0440\u0435\u043C\u044F \u0447\u0442\u0435\u043D\u0438\u044F \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u0432\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u0443\u044E \u043F\u0430\u043F\u043A\u0443 \u043D\u0430 \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u043C \u0441\u0435\u0440\u0432\u0435\u0440\u0435, \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u0442\u0430\u043C \u0438 \u0441\u0440\u0430\u0437\u0443 \u0441\u0442\u0438\u0440\u0430\u0435\u0442\u0441\u044F. \u041A\u043D\u0438\u0433\u0430 \u0431\u0435\u0437 \u043B\u0438\u0441\u0442\u0430 \u2014 \u0441\u043F\u0438\u0441\u043E\u043A \u043B\u0438\u0441\u0442\u043E\u0432, \u0441 \u043B\u0438\u0441\u0442\u043E\u043C \u2014 \u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u0441\u0442\u0430 \u0447\u0435\u0440\u0435\u0437 \u0442\u0430\u0431\u0443\u043B\u044F\u0446\u0438\u044E (\u0434\u043B\u044F \u0431\u043E\u043B\u044C\u0448\u0438\u0445 \u043B\u0438\u0441\u0442\u043E\u0432 \u043F\u0435\u0440\u0435\u0434\u0430\u0439 rows \u0432\u0438\u0434\u0430 1-200). \u0414\u043B\u0438\u043D\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u0446\u0435\u043B\u0438\u043A\u043E\u043C \u043B\u043E\u0436\u0438\u0442\u0441\u044F \u0444\u0430\u0439\u043B\u043E\u043C \u043D\u0430 \u044D\u0442\u043E\u0442 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440, \u043F\u0443\u0442\u044C \u043A \u043D\u0435\u043C\u0443 \u043F\u0440\u0438\u0434\u0451\u0442 \u0432 \u043E\u0442\u0432\u0435\u0442\u0435. path \u2014 \u043F\u0443\u0442\u044C \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: \u043E\u0442 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u0430\u043F\u043A\u0438, \u043F\u043E\u043B\u043D\u044B\u0439 \u0438\u043B\u0438 \u0441 ~.",
     inputSchema: {
       type: "object",
-      properties: { path: { type: "string" }, sheet: { type: "string", description: "\u0418\u043C\u044F \u043B\u0438\u0441\u0442\u0430 \u043A\u043D\u0438\u0433\u0438" } },
+      properties: {
+        path: { type: "string" },
+        sheet: { type: "string", description: "\u0418\u043C\u044F \u043B\u0438\u0441\u0442\u0430 \u043A\u043D\u0438\u0433\u0438" },
+        rows: { type: "string", description: "\u0414\u0438\u0430\u043F\u0430\u0437\u043E\u043D \u0441\u0442\u0440\u043E\u043A Excel, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 1-200" }
+      },
       required: ["path"]
     }
   },
@@ -2744,7 +2748,10 @@ var TOOLS = [
   }
 ];
 var READ_DIR = ".tmp/prochitat";
-var FULL_MARK = "@@workspace-tools-full-text@@";
+var FULL_MARK_PREFIX = "@@workspace-tools-full-text-";
+var ROWS_RE = /^\d+(?:[-:]\d+)?$/;
+var PROCHITAT_TTL_MS = 24 * 60 * 60 * 1e3;
+var PROCHITAT_MAX_BYTES = 50 * 1024 * 1024;
 var Tools = class _Tools {
   /** secrets — путь к secrets.json, server — адрес сервиса, cwd — рабочая папка для путей на компьютере, client —
       версия программы компьютера для сервиса (у плагина bb своя, у VS Code — по умолчанию). */
@@ -2774,7 +2781,7 @@ var Tools = class _Tools {
         case "skachat":
           return await this.skachat(server, String(args.remote ?? ""), String(args.local ?? ""));
         case "prochitat":
-          return await this.prochitat(server, String(args.path ?? ""), String(args.sheet ?? ""));
+          return await this.prochitat(server, String(args.path ?? ""), String(args.sheet ?? ""), String(args.rows ?? ""));
         case "limity":
           return _Tools.limity(limitText(await server.limits(), Date.now()).join("\n"), args.hook);
         default:
@@ -2814,9 +2821,17 @@ var Tools = class _Tools {
     return _Tools.ok(`\u0421\u043A\u0430\u0447\u0430\u043D\u043E \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430: ${to}, ${body.length} \u0431\u0430\u0439\u0442`);
   }
   /** Файл едет в свою временную папку на сервере, читается там galera-read и стирается той же
-      командой. Длинный вывод galera-read кладёт файлом рядом: команда печатает его за меткой, а мы
-      кладём его на компьютер и подменяем в ответе серверный путь местным. */
-  async prochitat(server, path, sheet) {
+      командой (заодно сметаются осиротевшие папки старше 24 часов). Длинный вывод galera-read
+      кладёт файлом рядом: команда печатает его за меткой, а мы кладём его на компьютер с
+      автоуборкой старых выгрузок и подменяем в ответе серверный путь местным. */
+  async prochitat(server, path, sheet, rows = "") {
+    const cleanRows = rows.trim();
+    if (cleanRows && !ROWS_RE.test(cleanRows)) {
+      return _Tools.fail(`\u043D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D rows \xAB${cleanRows}\xBB: \u0443\u043A\u0430\u0436\u0438, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, 1-200`);
+    }
+    if (cleanRows && !sheet.trim()) {
+      return _Tools.fail("\u0434\u043B\u044F \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D\u0430 rows \u0443\u043A\u0430\u0436\u0438 \u0438\u043C\u044F \u043B\u0438\u0441\u0442\u0430 sheet");
+    }
     const from = resolve(this.cwd, path.replace(/^~(?=$|[\\/])/, homedir()));
     let body;
     try {
@@ -2826,30 +2841,80 @@ var Tools = class _Tools {
     }
     const name = basename2(from);
     const dir = randomUUID2();
+    const mark = `${FULL_MARK_PREFIX}${randomBytes(16).toString("hex")}@@`;
     await server.putFile(`${READ_DIR}/${dir}/${name}`, body);
     const quote = (text2) => `'${text2.replace(/'/g, "'\\''")}'`;
+    const rowsArg = cleanRows ? ` --rows ${quote(cleanRows)}` : "";
     const ran = await server.komanda(
-      `d="$PWD/${READ_DIR}/${dir}"; trap 'rm -rf "$d"' EXIT; trap 'exit 124' TERM; cd "$d" || exit 1; CC_JAIL_CWD="$d" galera-read ${quote(name)}${sheet ? ` ${quote(sheet)}` : ""} 2>&1; code=$?; for f in *.txt; do [ -f "$f" ] && printf '\\n%s %s\\n' ${FULL_MARK} "$f" && cat "$f"; done; exit $code`
+      `base="$PWD/${READ_DIR}"; find "$base" -mindepth 1 -maxdepth 1 -mmin +1440 -exec rm -rf {} + 2>/dev/null || true; d="$base/${dir}"; trap 'rm -rf "$d"' EXIT; trap 'exit 124' TERM; cd "$d" || exit 1; CC_JAIL_CWD="$d" galera-read ${quote(name)}${sheet ? ` ${quote(sheet)}` : ""}${rowsArg} 2>&1; code=$?; for f in *.txt; do [ -f "$f" ] && printf '\\n%s %s\\n' ${quote(mark)} "$f" && cat "$f"; done; exit $code`
     );
-    const [said, full] = _Tools.split(ran.out);
+    const [said, full] = _Tools.split(ran.out, mark);
     let text = said.trim();
     if (full) {
-      const local = join3(tmpdir(), "workspace-tools", "prochitat", full.name);
-      await mkdir4(dirname5(local), { recursive: true });
-      await writeFile3(local, full.text);
-      text = text.replace(/Полный текст лежит в \S.*$/m, `\u041F\u043E\u043B\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u043B\u0435\u0436\u0438\u0442 \u043D\u0430 \u044D\u0442\u043E\u043C \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: ${local}`);
+      const localDir = resolve(tmpdir(), "workspace-tools", "prochitat");
+      const local = resolve(localDir, full.name);
+      const rel = relative(localDir, local);
+      if (rel === full.name && !rel.includes("..") && !rel.includes("/") && !rel.includes("\\")) {
+        await mkdir4(localDir, { recursive: true });
+        await writeFile3(local, full.text);
+        await _Tools.cleanupProchitatDir(localDir);
+        text = text.replace(/Полный текст лежит в \S.*$/m, `\u041F\u043E\u043B\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442 \u043B\u0435\u0436\u0438\u0442 \u043D\u0430 \u044D\u0442\u043E\u043C \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435: ${local}`);
+      }
     }
-    if (ran.cut) text += "\n[\u0442\u0435\u043A\u0441\u0442 \u0434\u043B\u0438\u043D\u043D\u0435\u0435 1 \u041C\u0438\u0411 \u0438 \u043E\u0431\u0440\u0435\u0437\u0430\u043D: \u0447\u0438\u0442\u0430\u0439 \u043A\u043D\u0438\u0433\u0443 \u043F\u043E \u043B\u0438\u0441\u0442\u0430\u043C]";
+    if (ran.cut) text += "\n[\u0442\u0435\u043A\u0441\u0442 \u0434\u043B\u0438\u043D\u043D\u0435\u0435 1 \u041C\u0438\u0411 \u0438 \u043E\u0431\u0440\u0435\u0437\u0430\u043D: \u043F\u0435\u0440\u0435\u0434\u0430\u0439 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D rows (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, 1-200) \u0438\u043B\u0438 \u0447\u0438\u0442\u0430\u0439 \u043A\u043D\u0438\u0433\u0443 \u043F\u043E \u043B\u0438\u0441\u0442\u0430\u043C]";
     return { content: [{ type: "text", text: text || "(\u043F\u0443\u0441\u0442\u043E\u0439 \u0444\u0430\u0439\u043B)" }], isError: ran.code !== 0 };
   }
-  /** Вывод команды до метки и полный текст после неё, если galera-read его выложил. */
-  static split(out) {
+  /** Чистит временную папку выгрузок prochitat: удаляет файлы старше maxAgeMs и держит общий размер <= maxBytes. */
+  static async cleanupProchitatDir(dir, maxAgeMs = PROCHITAT_TTL_MS, maxBytes = PROCHITAT_MAX_BYTES, now = Date.now()) {
+    let entries;
+    try {
+      entries = await readdir3(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    const kept = [];
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const fullPath = join3(dir, entry.name);
+      try {
+        const info = await stat2(fullPath);
+        if (now - info.mtimeMs > maxAgeMs) {
+          await unlink(fullPath);
+        } else {
+          kept.push({ path: fullPath, mtimeMs: info.mtimeMs, size: info.size });
+        }
+      } catch {
+      }
+    }
+    kept.sort((a, b) => a.mtimeMs - b.mtimeMs);
+    let total = kept.reduce((sum, item) => sum + item.size, 0);
+    for (const item of kept) {
+      if (total <= maxBytes) break;
+      try {
+        await unlink(item.path);
+        total -= item.size;
+      } catch {
+      }
+    }
+  }
+  /** Проверяет, что имя файла выгрузки — безопасный *.txt без `..` и разделителей пути. */
+  static safeTxtName(raw) {
+    const clean = raw.trim();
+    if (clean.length <= 4 || !clean.endsWith(".txt")) return null;
+    if (clean.includes("..") || /[\\/\0\r\n]/.test(clean) || basename2(clean) !== clean) return null;
+    return clean;
+  }
+  /** Вывод команды до одноразовой метки с nonce и полный текст после неё, если galera-read его выложил. */
+  static split(out, mark) {
     const at = out.indexOf(`
-${FULL_MARK} `);
+${mark} `);
     if (at < 0) return [out, null];
-    const rest = out.slice(at + FULL_MARK.length + 2);
+    const rest = out.slice(at + mark.length + 2);
     const end = rest.indexOf("\n");
-    return [out.slice(0, at), { name: basename2(rest.slice(0, end)), text: rest.slice(end + 1) }];
+    if (end < 0) return [out.slice(0, at), null];
+    const safeName = _Tools.safeTxtName(rest.slice(0, end));
+    if (!safeName) return [out.slice(0, at), null];
+    return [out.slice(0, at), { name: safeName, text: rest.slice(end + 1) }];
   }
   /** Хук mcp_tool читает ответ как JSON хука, простой текст он отбрасывает (проверено на 2.1.301):
       для хука строки уходят в additionalContext, для модели — простым текстом. */
