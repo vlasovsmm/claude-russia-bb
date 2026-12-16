@@ -5,8 +5,8 @@ var __export = (target, all) => {
 };
 
 // app.tsx
-import { definePluginApp, experimental_useRpcMutation, experimental_useRpcQuery } from "@get-bb/plugin-sdk/app";
-import { useEffect } from "react";
+import { definePluginApp, experimental_useRpcMutation, experimental_useRpcQuery, useComposers } from "@get-bb/plugin-sdk/app";
+import { useEffect, useRef } from "react";
 
 // node_modules/@get-bb/plugin-sdk/dist/index.js
 var PLUGIN_CLI_OUTPUT_MAX_BYTES = 32 * 1024 * 1024;
@@ -19762,6 +19762,86 @@ var menuContract = defineRpcContract({
   reloaded: { input: external_exports.object({}).strict(), output: view }
 });
 
+// src/geminiDefaults.ts
+var ACP_GEMINI_PROVIDER_ID = "acp-gemini";
+var ACP_GEMINI_DEFAULT_EFFORT = "xhigh";
+var GEMINI_EFFORT_STORE_KEY = "claude-russia.gemini-effort.pole";
+var KEEP = 1e3;
+var GeminiEffortDefaults = class {
+  constructor(seen) {
+    this.seen = seen;
+  }
+  seen;
+  pick(key, selection) {
+    if (!selection || selection.providerId !== ACP_GEMINI_PROVIDER_ID) return null;
+    const id = this.idOf(key);
+    if (this.seen.has(id)) return null;
+    if (selection.reasoningLevel === ACP_GEMINI_DEFAULT_EFFORT) {
+      this.seen.add(id);
+      return null;
+    }
+    return { providerId: ACP_GEMINI_PROVIDER_ID, reasoningLevel: ACP_GEMINI_DEFAULT_EFFORT };
+  }
+  mark(key) {
+    const id = this.idOf(key);
+    if (!this.seen.has(id)) this.seen.add(id);
+  }
+  idOf(key) {
+    return `${key}|${ACP_GEMINI_PROVIDER_ID}`;
+  }
+};
+function applyGeminiDefaults(composers, defaults, inFlight) {
+  for (const composer of composers) {
+    if (inFlight.has(composer.key)) continue;
+    const patch = defaults.pick(composer.key, composer.selection);
+    if (!patch) continue;
+    inFlight.add(composer.key);
+    let pending;
+    try {
+      pending = Promise.resolve(composer.setSelection(patch));
+    } catch {
+      inFlight.delete(composer.key);
+      continue;
+    }
+    void pending.then(() => {
+      defaults.mark(composer.key);
+    }).catch(() => {
+    }).finally(() => {
+      inFlight.delete(composer.key);
+    });
+  }
+}
+var StoredKeys = class _StoredKeys {
+  constructor(storage = _StoredKeys.browserStorage()) {
+    this.storage = storage;
+    this.keys = this.read();
+  }
+  storage;
+  keys;
+  has(key) {
+    return this.keys.includes(key);
+  }
+  add(key) {
+    this.keys.push(key);
+    this.keys.splice(0, Math.max(0, this.keys.length - KEEP));
+    try {
+      this.storage?.setItem(GEMINI_EFFORT_STORE_KEY, JSON.stringify(this.keys));
+    } catch {
+    }
+  }
+  read() {
+    try {
+      const got = JSON.parse(this.storage?.getItem(GEMINI_EFFORT_STORE_KEY) ?? "[]");
+      return Array.isArray(got) ? got.filter((one) => typeof one === "string") : [];
+    } catch {
+      return [];
+    }
+  }
+  static browserStorage() {
+    return typeof localStorage === "undefined" ? null : localStorage;
+  }
+};
+
 // app.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
 function Menu() {
@@ -19792,10 +19872,23 @@ function Menu() {
     data.phase === "in" || data.phase === "broken" ? /* @__PURE__ */ jsx("button", { type: "button", className: button, disabled: logout.isPending, onClick: () => void logout.mutate({}), children: data.words.logout }) : null
   ] });
 }
+function GeminiEffortOverlay() {
+  const composers = useComposers();
+  const defaultsRef = useRef(null);
+  const inFlightRef = useRef(null);
+  useEffect(() => {
+    defaultsRef.current ??= new GeminiEffortDefaults(new StoredKeys());
+    inFlightRef.current ??= /* @__PURE__ */ new Set();
+    applyGeminiDefaults(composers, defaultsRef.current, inFlightRef.current);
+  }, [composers]);
+  return null;
+}
 var app_default = definePluginApp((app) => {
   app.experimental_sidebarFooter.register({ kind: "disclosure", id: "claude-russia", label: "Claude Russia", icon: "Globe", component: Menu });
+  app.slots.experimental_appOverlay({ id: "gemini-effort-default", component: GeminiEffortOverlay });
 });
 export {
+  GeminiEffortOverlay,
   Menu,
   app_default as default
 };
