@@ -3,3 +3,17 @@
 .ProseMirror p.is-editor-empty:first-child[data-placeholder="Ask anything. @ to mention files, folders, or sections"]::before { content: "Спросите что угодно. Через @ можно указать файлы и папки" !important; }
 .ProseMirror p.is-editor-empty:first-child[data-placeholder="Ask a follow-up"]::before { content: "Напишите сообщение" !important; }
 .ProseMirror p.is-editor-empty:first-child[data-placeholder="Ask for a follow-up. @ to mention files, folders, sections, or threads"]::before { content: "Напишите сообщение. Через @ можно указать файлы, папки и чаты" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Send a follow-up"]::before { content: "Напишите сообщение" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Send a follow-up message"]::before { content: "Напишите сообщение" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Queue for when the host is back"]::before { content: "В очередь до возврата в сеть" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Queue a message for when the host reconnects"]::before { content: "Напишите сообщение — уйдёт, когда компьютер вернётся в сеть" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Queue for after the stop"]::before { content: "В очередь после остановки" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Queue a message to run after the stop"]::before { content: "Напишите сообщение — уйдёт после остановки" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Setting up..."]::before { content: "Настройка…" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Setting up environment..."]::before { content: "Настраиваем окружение…" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Starting..."]::before { content: "Запуск…" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Starting thread..."]::before { content: "Запускаем чат…" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Edit message"]::before { content: "Измените сообщение" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Write a follow-up"]::before { content: "Напишите продолжение" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder^="Write a follow-up for all "]::before { content: "Напишите сообщение для всех выбранных чатов" !important; }
+.ProseMirror p.is-editor-empty:first-child[data-placeholder="Write something …"]::before { content: "Напишите что-нибудь…" !important; }

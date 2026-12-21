@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 const ROWS = '[data-sidebar-visibility-group="threads"] [data-sidebar-windowed-item]';
 const ROW_MARK = "[data-sidebar-windowed-item]";
+const STREAMING_ZONES = "[data-timeline-row-list],[data-message-column]";
 const THREAD_ID = "data-sidebar-thread-id";
 const OFFSCREEN_THREADS = "data-sidebar-windowed-nav";
 const HEADING = "data-vid-date-heading";
@@ -99,7 +100,10 @@ export class DateHeadings {
   }
 
   start(): void {
-    this.observer = new MutationObserver(() => this.schedule());
+    this.observer = new MutationObserver((records) => {
+      if (records.every((record) => record.target instanceof Element && record.target.closest(STREAMING_ZONES) !== null)) return;
+      this.schedule();
+    });
     this.observer.observe(this.root, { subtree: true, childList: true });
     this.timer = setInterval(() => this.refresh(), REFRESH_MS);
     this.refresh();

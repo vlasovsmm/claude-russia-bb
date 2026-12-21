@@ -9,13 +9,15 @@ const ROW_ID = "data-timeline-row-id";
 
 export class ActivityCollapser {
   private readonly openedByPerson = new Set<string>();
+  private readonly pendingRows = new Set<Element>();
   private observer: MutationObserver | null = null;
+  private frame: number | null = null;
 
   constructor(private readonly root: HTMLElement) {}
 
   start(): void {
     this.root.addEventListener("click", this.onClick, true);
-    this.observer = new MutationObserver(() => this.collapseGroups());
+    this.observer = new MutationObserver((records) => this.onMutations(records));
     this.observer.observe(this.root, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-expanded"] });
     this.collapseGroups();
   }
@@ -24,6 +26,9 @@ export class ActivityCollapser {
     this.root.removeEventListener("click", this.onClick, true);
     this.observer?.disconnect();
     this.observer = null;
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
+    this.pendingRows.clear();
   }
 
   /** Запоминает нажатие человека: заголовок группы до нажатия открыт — закрывает, закрыт — открывает. */
@@ -41,13 +46,45 @@ export class ActivityCollapser {
     if (event.isTrusted) this.rememberToggle(event.target);
   };
 
-  private collapseGroups(): void {
-    for (const row of this.root.querySelectorAll(ROW)) {
-      const id = row.getAttribute(ROW_ID);
-      if (!id || !this.isAutoOpened(id) || this.openedByPerson.has(id)) continue;
-      const toggle = row.querySelector<HTMLElement>(TOGGLE);
-      if (toggle?.getAttribute("aria-expanded") === "true") toggle.click();
+  private onMutations(records: readonly MutationRecord[]): void {
+    for (const record of records) {
+      if (record.type === "attributes") {
+        if (record.target instanceof Element) {
+          const row = record.target.closest(ROW);
+          if (row) this.pendingRows.add(row);
+        }
+        continue;
+      }
+      if (record.target instanceof Element) {
+        const row = record.target.closest(ROW);
+        if (row) this.pendingRows.add(row);
+      }
+      for (const node of record.addedNodes) {
+        if (!(node instanceof Element)) continue;
+        if (node.matches(ROW)) this.pendingRows.add(node);
+        for (const inner of node.querySelectorAll(ROW)) this.pendingRows.add(inner);
+      }
     }
+    if (this.pendingRows.size === 0 || this.frame !== null) return;
+    this.frame = requestAnimationFrame(() => {
+      this.frame = null;
+      const rows = [...this.pendingRows];
+      this.pendingRows.clear();
+      for (const row of rows) {
+        if (row.isConnected) this.collapseRow(row);
+      }
+    });
+  }
+
+  private collapseGroups(): void {
+    for (const row of this.root.querySelectorAll(ROW)) this.collapseRow(row);
+  }
+
+  private collapseRow(row: Element): void {
+    const id = row.getAttribute(ROW_ID);
+    if (!id || !this.isAutoOpened(id) || this.openedByPerson.has(id)) return;
+    const toggle = row.querySelector<HTMLElement>(TOGGLE);
+    if (toggle?.getAttribute("aria-expanded") === "true") toggle.click();
   }
 
   /** Номер строки: чат:вид:… , а внутри субагента чат:delegation:1:child:чат:вид:… — смотрим вид самой строки. */

@@ -1,4 +1,4 @@
-// Подключает стили вида чата, сворачивание команд, раздел архива, заголовки дат, зону закрепления, архив свайпом, прикрепление файлов, постоянный заголовок вкладки, значок своего промта, значок провайдера OpenRouter и умолчания поля ответа и убирает их при выключении плагина.
+// Подключает стили вида чата, сворачивание команд, раздел архива, заголовки дат, перетаскивание и вложение чатов, архив свайпом, прикрепление файлов, постоянный заголовок вкладки, значок своего промта, значок провайдера OpenRouter и умолчания поля ответа и убирает их при выключении плагина.
 import { definePluginApp } from "@get-bb/plugin-sdk/app";
 import { ActivityCollapser } from "./activity-collapser";
 import { ArchiveSection } from "./archive-section";
@@ -6,17 +6,17 @@ import { ChatDateHeadings } from "./chat-date-headings";
 import { FileAttach } from "./file-attach";
 import { ComposerDefaultsOverlay } from "./composer-defaults";
 import { OpenRouterIcon } from "./openrouter-icon";
-import { PinZone } from "./pin-drop-zone";
 import { PromtButton } from "./promt-button";
 import { SwipeToArchive } from "./swipe-archive";
 import { TabTitle } from "./tab-title";
+import { ThreadDrag } from "./thread-drag";
 import "./app.css";
 
 export default definePluginApp((app) => {
   app.slots.experimental_appOverlay({ id: "arhiv-chatov", component: ArchiveSection });
   app.slots.experimental_appOverlay({ id: "umolchaniya-polya", component: ComposerDefaultsOverlay });
   app.slots.experimental_appOverlay({ id: "daty-chatov", component: ChatDateHeadings });
-  app.slots.experimental_appOverlay({ id: "zona-zakrepleniya", component: PinZone });
+  app.slots.experimental_appOverlay({ id: "peretaskivanie-chatov", component: ThreadDrag });
   app.slots.experimental_appOverlay({ id: "arhiv-svajpom", component: SwipeToArchive });
   app.slots.experimental_providerIcon({
     providerKind: "agent",

@@ -4,7 +4,7 @@ import type { BbPluginApi } from "@get-bb/plugin-sdk";
 import { restartContract, STATE_TAG } from "./contract";
 import { sleep, waitForAbort } from "./network-ready";
 import { RestartHold } from "./restart-hold";
-import { type ResumeRuntimeOptions, setupAutoResume } from "./resume-core";
+import { listAllOpenThreads, type ResumeRuntimeOptions, setupAutoResume } from "./resume-core";
 
 const SERVICE_LABEL = process.env.BB_PUSK_LABEL ?? "ru.antonvlasov.bb";
 const TICK_MS = 5_000;
@@ -33,7 +33,7 @@ export default async function perezapuskPlugin(bb: BbPluginApi, options: Perezap
   const hold = new RestartHold(
     {
       async busyChats() {
-        const threads = await bb.sdk.threads.list({ archived: false, includeHidden: true });
+        const threads = await listAllOpenThreads(bb, { includeHidden: true });
         return threads.filter(
           (thread) =>
             thread.status === "active" ||

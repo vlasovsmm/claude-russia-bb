@@ -169,20 +169,122 @@ form[data-vid-drop-target] {
   font-size: 13px;
   color: var(--muted-foreground);
 }
-/* Зона или блок закреплённых под курсором: бросок закрепит чат. Линия и предпросмотр вложения bb в этот момент обещали бы другое, поэтому их не видно. */
 [data-vid-pin-over] {
-  outline: 1px solid var(--sidebar-ring);
+  outline: 1.5px solid var(--sidebar-ring, var(--primary, #3b82f6));
   outline-offset: -1px;
   border-radius: 6px;
   background: var(--sidebar-accent);
   color: var(--sidebar-accent-foreground);
 }
-body:has([data-vid-pin-over]) [data-sidebar-drop-target-overlay],
-body:has([data-vid-pin-over]) [data-sidebar-nest-drop-preview],
-body:has([data-vid-pin-over]) [data-sidebar-reorder-placement]::before,
-body:has([data-vid-pin-over]) [data-sidebar-reorder-placement]::after { display: none !important; }
-/* Сплошная рамка bb «чат остаётся в этом списке» заметнее пунктира зоны и тоже выглядела бы целью. */
-body:has([data-vid-pin-zone]) [data-sidebar-drop-target="unchanged"] [data-sidebar-drop-target-overlay] { display: none; }
+
+/* Перетаскивание и вложение чатов: thread-drag.tsx. Блокируем случайную прокрутку и выделение текста на время активного жеста. */
+body[data-vid-dragging="true"] {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+body[data-vid-dragging="true"] [data-sidebar="sidebar"],
+body[data-vid-dragging="true"] [data-sidebar="content"] {
+  touch-action: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Пока ждём кадр отмены встроенного переноса мышью, прячем чужие оверлеи и линии bb. */
+body[data-vid-dragging="true"] [data-sidebar-drop-target-overlay],
+body[data-vid-dragging="true"] [data-sidebar-nest-drop-preview],
+body[data-vid-dragging="true"] [data-sidebar-reorder-placement]::before,
+body[data-vid-dragging="true"] [data-sidebar-reorder-placement]::after,
+body[data-vid-dragging="true"] [data-sidebar-section-drag-overlay] {
+  display: none !important;
+}
+[data-vid-drag-source="true"] { opacity: 0.45; }
+[data-vid-drag-chip] {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+[data-vid-drag-chip][hidden] { display: none; }
+[data-vid-drag-chip][data-vid-drag-input="touch"] {
+  transform: translateY(-100%);
+}
+[data-vid-insert-line] {
+  position: fixed;
+  z-index: 9998;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--primary, #3b82f6);
+  pointer-events: none;
+}
+[data-vid-insert-line]::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--primary, #3b82f6);
+  transform: translateY(-50%);
+}
+[data-vid-nest-target="valid"] {
+  outline: 2px solid var(--primary, #3b82f6);
+  outline-offset: -2px;
+  border-radius: 6px;
+  background: var(--sidebar-accent);
+}
+[data-vid-nest-target="blocked"],
+[data-vid-nest-target="unchanged"] {
+  outline: 1.5px dashed var(--muted-foreground);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+[data-vid-nest-badge] {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  box-sizing: border-box;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+[data-vid-nest-badge][data-vid-nest-state="valid"] {
+  background: var(--primary, #3b82f6);
+  color: var(--primary-foreground, #fff);
+}
+[data-vid-nest-badge][data-vid-nest-state="blocked"],
+[data-vid-nest-badge][data-vid-nest-state="unchanged"] {
+  border: 1px solid var(--border);
+  background: var(--popover);
+  color: var(--muted-foreground);
+}
+[data-vid-section-box] {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1.5px solid var(--sidebar-ring, var(--primary, #3b82f6));
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--sidebar-accent) 45%, transparent);
+}
 
 /*
  * Чат в архив свайпом влево: swipe-archive.tsx. Без pan-y браузер забирает движение пальца вбок себе и обрывает жест, прокрутка списка остаётся за браузером.

@@ -2,7 +2,7 @@
 // Каждое умолчание ставится полю один раз, дальше выбор у поля делает человек, и плагин его не трогает.
 // Живёт поверх всего приложения, потому что значки поля в свёрнутом виде не работают, а отправить можно и оттуда.
 import { type ComposerSelection, useComposers } from "@get-bb/plugin-sdk/app";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const FULL = "full";
 const CODEX = "codex";
@@ -44,14 +44,18 @@ export class ComposerDefaults {
 
 /** Память поставленного в браузере, чтобы перезапуск bb не стёр выбор человека. */
 class StoredKeys implements SeenKeys {
-  private readonly keys: string[] = StoredKeys.read();
+  private readonly keys: Set<string> = new Set(StoredKeys.read());
 
-  has(key: string): boolean { return this.keys.includes(key); }
+  has(key: string): boolean { return this.keys.has(key); }
 
   add(key: string): void {
-    this.keys.push(key);
-    this.keys.splice(0, Math.max(0, this.keys.length - KEEP));
-    try { localStorage.setItem(STORE, JSON.stringify(this.keys)); } catch { /* браузер не даёт хранить: забудем при перезапуске */ }
+    this.keys.add(key);
+    while (this.keys.size > KEEP) {
+      const oldest = this.keys.values().next().value;
+      if (oldest === undefined) break;
+      this.keys.delete(oldest);
+    }
+    try { localStorage.setItem(STORE, JSON.stringify([...this.keys])); } catch { /* браузер не даёт хранить: забудем при перезапуске */ }
   }
 
   private static read(): string[] {
@@ -66,14 +70,14 @@ class StoredKeys implements SeenKeys {
 
 export function ComposerDefaultsOverlay() {
   const composers = useComposers();
+  const [defaults] = useState(() => new ComposerDefaults(new StoredKeys()));
 
   useEffect(() => {
-    const defaults = new ComposerDefaults(new StoredKeys());
     for (const composer of composers) {
       const patch = defaults.next(composer.key, composer.selection);
       if (patch) void composer.setSelection(patch);
     }
-  });
+  }, [composers, defaults]);
 
   return null;
 }

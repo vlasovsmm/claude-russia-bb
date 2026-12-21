@@ -225,7 +225,7 @@ function ArchiveRun({ job, onFinish }: { job: ArchiveJob; onFinish: (job: Archiv
       job.done(archive !== undefined);
       onFinish(job);
     });
-  });
+  }, [archive, job, onFinish]);
   return null;
 }
 

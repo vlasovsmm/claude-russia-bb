@@ -13,9 +13,13 @@ const HINT_LIFETIME_MS = 500;
 const PLUS_ICON =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
+const STREAMING_ZONES = "[data-timeline-row-list],[data-message-column]";
+
 export class FileAttach {
   private observer: MutationObserver | null = null;
   private hintTimer: ReturnType<typeof setTimeout> | null = null;
+  private frame: number | null = null;
+  private readonly knownForms = new Set<Element>();
 
   constructor(private readonly page: Document) {}
 
@@ -25,7 +29,7 @@ export class FileAttach {
     this.page.addEventListener("keydown", this.onKeydown, true);
     this.page.addEventListener("dragover", this.onDragOver, true);
     this.page.addEventListener("drop", this.onDrop, true);
-    this.observer = new MutationObserver(() => this.syncPlusButtons());
+    this.observer = new MutationObserver((records) => this.onMutations(records));
     this.observer.observe(this.page.body, { subtree: true, childList: true, attributes: true, attributeFilter: [COMPACT] });
     this.syncPlusButtons();
   }
@@ -38,13 +42,58 @@ export class FileAttach {
     this.page.removeEventListener("drop", this.onDrop, true);
     this.observer?.disconnect();
     this.observer = null;
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
+    this.knownForms.clear();
     this.hideHint();
     for (const plus of this.page.querySelectorAll(`[${OWN_PLUS}]`)) plus.remove();
   }
 
+  private onMutations(records: readonly MutationRecord[]): void {
+    if (this.frame !== null) return;
+    if (!this.isRelevant(records)) return;
+    this.frame = requestAnimationFrame(() => {
+      this.frame = null;
+      this.syncPlusButtons();
+    });
+  }
+
+  private isOwnPlusMutation(record: MutationRecord): boolean {
+    const total = record.addedNodes.length + record.removedNodes.length;
+    if (total === 0) return false;
+    for (const node of record.addedNodes) {
+      if (!(node instanceof Element) || !node.hasAttribute(OWN_PLUS)) return false;
+    }
+    for (const node of record.removedNodes) {
+      if (!(node instanceof Element) || !node.hasAttribute(OWN_PLUS)) return false;
+    }
+    return true;
+  }
+
+  private isRelevant(records: readonly MutationRecord[]): boolean {
+    for (const form of this.knownForms) {
+      if (!form.isConnected) return true;
+    }
+    for (const record of records) {
+      if (record.type === "attributes") return true;
+      if (this.isOwnPlusMutation(record)) continue;
+      if (record.target instanceof Element) {
+        if (record.target.closest(STREAMING_ZONES)) continue;
+        if (record.target.closest(COMPOSER)) return true;
+      }
+      for (const node of record.addedNodes) {
+        if (!(node instanceof Element)) continue;
+        if (node.matches(COMPOSER) || node.querySelector(COMPOSER) !== null) return true;
+      }
+    }
+    return false;
+  }
+
   /** Свой плюс живёт только в свёрнутом поле: у развёрнутого есть плюс самого bb. */
   private syncPlusButtons(): void {
+    this.knownForms.clear();
     for (const form of this.page.querySelectorAll(COMPOSER)) {
+      this.knownForms.add(form);
       const main = form.querySelector(MAIN);
       const plus = main?.querySelector(`[${OWN_PLUS}]`);
       if (!form.hasAttribute(COMPACT)) plus?.remove();

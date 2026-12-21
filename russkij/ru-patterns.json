@@ -144,6 +144,14 @@
   "ru": "{1} д · {2}"
  },
  {
+  "pattern": "^Five-hour limit · (.+)$",
+  "ru": "5 ч · {1}"
+ },
+ {
+  "pattern": "^Weekly(?: limit)? · (.+)$",
+  "ru": "7 д · {1}"
+ },
+ {
   "pattern": "^Resets in (\\d+) min$",
   "ru": "Сброс через {1} мин"
  },

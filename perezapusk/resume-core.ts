@@ -42,11 +42,34 @@ function isOpenVisibleRootThread(thread: ThreadGuardFields): boolean {
   );
 }
 
+const THREAD_PAGE_LIMIT = 500;
+
+/** Постранично читает все открытые чаты bb без среза по limit. */
+export async function listAllOpenThreads(
+  bb: BbPluginApi,
+  options: { includeHidden?: boolean } = {},
+) {
+  const all = [];
+  let offset = 0;
+  while (true) {
+    const page = await bb.sdk.threads.list({
+      archived: false,
+      ...(options.includeHidden ? { includeHidden: true } : {}),
+      limit: THREAD_PAGE_LIMIT,
+      offset,
+    });
+    all.push(...page);
+    if (page.length < THREAD_PAGE_LIMIT) break;
+    offset += page.length;
+  }
+  return all;
+}
+
 /** Адаптер bb SDK к порту поиска и продолжения открытых неархивных чатов. */
 export function createChatPort(bb: BbPluginApi): ChatPort {
   return {
     async threads() {
-      const threads = await bb.sdk.threads.list({ archived: false });
+      const threads = await listAllOpenThreads(bb);
       return threads
         .filter((thread) => thread.archivedAt == null && thread.deletedAt == null && (thread.visibility ?? "visible") === "visible")
         .map((thread) => ({ id: thread.id, parentThreadId: thread.parentThreadId ?? null, status: thread.status }));

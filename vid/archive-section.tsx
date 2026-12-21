@@ -12,13 +12,15 @@ import {
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-const LIST_AREA = '[data-sidebar="content"]:has([data-bb-plugin="thread-list"])';
+const THREAD_LIST = '[data-bb-plugin="thread-list"]';
+const SIDEBAR_CONTENT = '[data-sidebar="content"]';
 const ARCHIVED = ["archived"] as const;
 
 /** Держит раздел сразу под списком чатов: bb пересоздаёт меню на телефоне и при смене ширины окна. */
 export class ArchiveAnchor {
   readonly node = document.createElement("div");
   private observer: MutationObserver | null = null;
+  private frame: number | null = null;
 
   constructor(private readonly root: HTMLElement) {
     // Раздел сжимается первым, когда снизу не хватает места карточке лимитов: внутри у него своя прокрутка.
@@ -26,10 +28,11 @@ export class ArchiveAnchor {
     // Стили плагина действуют только внутри узла с такими метками, а этот узел лежит вне места, куда bb ставит плагин.
     this.node.setAttribute("data-bb-plugin-root", "");
     this.node.setAttribute("data-bb-plugin", "vid");
+    this.node.setAttribute("data-bb-plugin-scope-vid", "");
   }
 
   start(): void {
-    this.observer = new MutationObserver(() => this.place());
+    this.observer = new MutationObserver((records) => this.onMutations(records));
     this.observer.observe(this.root, { subtree: true, childList: true });
     this.place();
   }
@@ -37,11 +40,30 @@ export class ArchiveAnchor {
   stop(): void {
     this.observer?.disconnect();
     this.observer = null;
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
     this.node.remove();
   }
 
+  private onMutations(records: readonly MutationRecord[]): void {
+    if (this.frame !== null) return;
+    const prev = this.node.isConnected ? this.node.previousElementSibling : null;
+    if (
+      prev?.matches(SIDEBAR_CONTENT) &&
+      records.every((record) => record.target !== prev && !(record.target instanceof Node && prev.contains(record.target)))
+    ) {
+      return;
+    }
+    this.frame = requestAnimationFrame(() => {
+      this.frame = null;
+      this.place();
+    });
+  }
+
   private place(): void {
-    const list = this.root.querySelector(LIST_AREA);
+    const prev = this.node.previousElementSibling;
+    if (this.node.isConnected && prev?.matches(SIDEBAR_CONTENT) && prev.querySelector(THREAD_LIST) !== null) return;
+    const list = this.root.querySelector(THREAD_LIST)?.closest(SIDEBAR_CONTENT) ?? null;
     if (!list) this.node.remove();
     else if (this.node.previousElementSibling !== list) list.after(this.node);
   }
@@ -54,7 +76,9 @@ function closePhoneMenu(link: Element): void {
 
 /** Чат из списка в том виде, в каком его ждут действия bb с чатом. */
 export function threadActionTarget(thread: PluginSidebarThread): PluginThreadActionTarget {
-  const environment = thread.environment?.id ? { id: thread.environment.id, path: thread.environment.path } : null;
+  const environment = thread.environment?.id
+    ? { id: thread.environment.id, path: thread.environment.path, status: "ready" as const, hostLifecycle: "active" as const }
+    : null;
   return { ...thread, environment };
 }
 
