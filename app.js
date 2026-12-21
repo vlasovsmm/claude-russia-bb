@@ -19764,8 +19764,8 @@ var menuContract = defineRpcContract({
 
 // src/geminiDefaults.ts
 var ACP_GEMINI_PROVIDER_ID = "acp-gemini";
-var ACP_GEMINI_DEFAULT_EFFORT = "xhigh";
-var GEMINI_EFFORT_STORE_KEY = "claude-russia.gemini-effort.pole";
+var ACP_GEMINI_DEFAULT_EFFORT = "medium";
+var GEMINI_EFFORT_STORE_KEY = "claude-russia.gemini-effort.pole.v2";
 var KEEP = 1e3;
 var GeminiEffortDefaults = class {
   constructor(seen) {
