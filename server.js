@@ -5,7 +5,7 @@ var __export = (target, all) => {
 };
 
 // package.json
-var version = "1.0.13";
+var version = "1.0.14";
 
 // src/account.ts
 import { existsSync as existsSync3 } from "node:fs";
@@ -5502,6 +5502,243 @@ var Companions = class {
       }
     }
     return started;
+  }
+};
+
+// src/autoUpdate.ts
+var SELF_PLUGIN_ID = "claude-russia";
+var MANAGED_PLUGINS = [...COMPANIONS, SELF_PLUGIN_ID];
+var INITIAL_DELAY_MS = 2 * 60 * 1e3;
+var INTERVAL_MS = 4 * 60 * 60 * 1e3;
+var BUSY_RETRY_MS = 5 * 60 * 1e3;
+var COOLDOWN_MS = 12 * 60 * 60 * 1e3;
+var ATTEMPTS_KV_KEY = "auto-update:attempts";
+var THREAD_PAGE_LIMIT = 200;
+var MAX_THREAD_PAGES = 20;
+var MANAGED_SET = new Set(MANAGED_PLUGINS);
+var ORDER_INDEX = new Map(MANAGED_PLUGINS.map((id, index) => [id, index]));
+var OUR_REPO_SOURCE = /^(?:(?:git:)?(?:https?|ssh):\/\/(?:[^/?#@\s]+@)?github\.com(?::\d+)?\/|git:(?:git@)?github\.com[:/])vlasovsmm\/claude-russia-bb(?:\.git)?(?:$|[/#@?])/i;
+function errorMessage(error62) {
+  return error62 instanceof Error ? error62.message : String(error62);
+}
+function isRecord2(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+function isThreadBusy(thread) {
+  if (thread.status === "active" || thread.status === "starting" || thread.status === "stopping") return true;
+  if (thread.runtime?.displayStatus === "provisioning") return true;
+  const activity = thread.activity;
+  return (activity?.activeBackgroundAgentCount ?? 0) > 0 || (activity?.activeBackgroundCommandCount ?? 0) > 0 || (activity?.activeWorkflowCount ?? 0) > 0;
+}
+function sleepAbortable(ms, signal) {
+  if (signal.aborted || ms <= 0) return Promise.resolve();
+  return new Promise((resolve3) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      resolve3();
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve3();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+function isManagedPlugin(plugin) {
+  if (!MANAGED_SET.has(plugin.id)) return false;
+  if (!plugin.enabled) return false;
+  if (plugin.provenance === "builtin") return false;
+  const source = (plugin.source ?? "").trim();
+  const lower = source.toLowerCase();
+  if (lower.startsWith("path:") || lower.startsWith("builtin:") || lower.startsWith("file:")) return false;
+  return OUR_REPO_SOURCE.test(source);
+}
+var AutoUpdater = class {
+  plugins;
+  threads;
+  kv;
+  isEnabled;
+  info;
+  warn;
+  now;
+  sleep;
+  initialDelayMs;
+  intervalMs;
+  busyRetryMs;
+  cooldownMs;
+  memoryAttempts = /* @__PURE__ */ new Map();
+  constructor(options) {
+    this.plugins = options.plugins;
+    this.threads = options.threads;
+    this.kv = options.kv;
+    this.isEnabled = options.isEnabled;
+    this.info = options.info;
+    this.warn = options.warn;
+    this.now = options.now ?? (() => Date.now());
+    this.sleep = options.sleep ?? sleepAbortable;
+    this.initialDelayMs = options.initialDelayMs ?? INITIAL_DELAY_MS;
+    this.intervalMs = options.intervalMs ?? INTERVAL_MS;
+    this.busyRetryMs = options.busyRetryMs ?? BUSY_RETRY_MS;
+    this.cooldownMs = options.cooldownMs ?? COOLDOWN_MS;
+  }
+  /** Проверяет, идут ли сейчас активные чаты или фоновые задачи; любая ошибка чтения трактуется как «занято». */
+  async isBusy(signal) {
+    if (signal.aborted) return true;
+    try {
+      const running = await this.threads.listRunning({ signal });
+      if (running.length > 0) return true;
+      for (let page = 0; page < MAX_THREAD_PAGES; page++) {
+        if (signal.aborted) return true;
+        const batch = await this.threads.list({
+          archived: false,
+          includeHidden: true,
+          limit: THREAD_PAGE_LIMIT,
+          offset: page * THREAD_PAGE_LIMIT,
+          signal
+        });
+        if (batch.some(isThreadBusy)) return true;
+        if (batch.length < THREAD_PAGE_LIMIT) return false;
+      }
+      this.warn("\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u0434\u043E\u0441\u0442\u0438\u0433\u043D\u0443\u0442 \u043F\u0440\u0435\u0434\u0435\u043B \u0441\u0442\u0440\u0430\u043D\u0438\u0446 \u0441\u043F\u0438\u0441\u043A\u0430 \u0447\u0430\u0442\u043E\u0432, \u043E\u0442\u043A\u043B\u0430\u0434\u044B\u0432\u0430\u0435\u043C \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435");
+      return true;
+    } catch (error62) {
+      if (!signal.aborted) this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0437\u0430\u043D\u044F\u0442\u044B\u0435 \u0447\u0430\u0442\u044B: ${errorMessage(error62)}`);
+      return true;
+    }
+  }
+  /** Один шаг проверки и применения обновлений в порядке: спутники → сам плагин claude-russia. */
+  async step(signal) {
+    if (signal.aborted) return "idle";
+    let enabled;
+    try {
+      enabled = await this.isEnabled();
+    } catch (error62) {
+      if (!signal.aborted) this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0443: ${errorMessage(error62)}`);
+      return "idle";
+    }
+    if (!enabled) return "idle";
+    if (await this.isBusy(signal)) return signal.aborted ? "idle" : "busy";
+    let installed;
+    try {
+      installed = (await this.plugins.list({ signal })).plugins;
+    } catch (error62) {
+      if (!signal.aborted) this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u0441\u043F\u0438\u0441\u043E\u043A \u043F\u043B\u0430\u0433\u0438\u043D\u043E\u0432: ${errorMessage(error62)}`);
+      return "idle";
+    }
+    const managed = installed.filter(isManagedPlugin).sort((a, b) => (ORDER_INDEX.get(a.id) ?? 99) - (ORDER_INDEX.get(b.id) ?? 99));
+    if (managed.length === 0) return "idle";
+    const now = this.now();
+    const attempts = await this.readAttempts(now);
+    const pending = [];
+    for (const plugin of managed) {
+      if (signal.aborted) return "idle";
+      let entries;
+      try {
+        entries = await this.plugins.checkUpdates({ pluginId: plugin.id, signal });
+      } catch (error62) {
+        if (!signal.aborted) this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C ${plugin.id}: ${errorMessage(error62)}`);
+        if (signal.aborted) return "idle";
+        continue;
+      }
+      const entry = entries.find((one) => one.id === plugin.id);
+      if (!entry || entry.outcome !== "update-available" || entry.devMode || !entry.candidate) continue;
+      const candidateKey = `${entry.candidate.version}:${entry.candidate.label}`;
+      if (this.isCoolingDown(attempts, plugin.id, candidateKey, now)) continue;
+      const display = entry.candidate.display || entry.candidate.label || entry.candidate.version;
+      pending.push({ pluginId: plugin.id, candidateKey, display });
+    }
+    if (pending.length === 0) return "idle";
+    const companionUpdates = pending.filter((one) => one.pluginId !== SELF_PLUGIN_ID);
+    const selfUpdate = pending.find((one) => one.pluginId === SELF_PLUGIN_ID);
+    let updatedAny = false;
+    for (const item of companionUpdates) {
+      if (signal.aborted) return "idle";
+      if (await this.isBusy(signal)) return signal.aborted ? "idle" : "busy";
+      await this.recordAttempt(item.pluginId, item.candidateKey, attempts);
+      try {
+        const result = await this.plugins.applyUpdate({ pluginId: item.pluginId });
+        if (result.outcome === "updated") {
+          updatedAny = true;
+          this.info(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: ${item.pluginId} \u043E\u0431\u043D\u043E\u0432\u043B\u0451\u043D \u0434\u043E ${item.display}`);
+        } else if (result.outcome === "rolled-back") {
+          this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: ${item.pluginId} (${item.display}) \u043E\u0442\u043A\u0430\u0442\u0438\u043B\u0441\u044F (${result.detail ?? "\u0431\u0435\u0437 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0435\u0439"})`);
+        } else {
+          this.info(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: ${item.pluginId} \u2014 ${result.outcome}`);
+        }
+      } catch (error62) {
+        this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C ${item.pluginId} \u0434\u043E ${item.display}: ${errorMessage(error62)}`);
+      }
+    }
+    if (selfUpdate) {
+      if (signal.aborted) return "idle";
+      if (await this.isBusy(signal)) return signal.aborted ? "idle" : "busy";
+      await this.recordAttempt(selfUpdate.pluginId, selfUpdate.candidateKey, attempts);
+      try {
+        await this.plugins.experimental_startUpdate({ pluginId: selfUpdate.pluginId });
+        this.info(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u0437\u0430\u043F\u0443\u0449\u0435\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 ${selfUpdate.pluginId} \u0434\u043E ${selfUpdate.display}`);
+      } catch (error62) {
+        this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u0441\u0431\u043E\u0439 \u0437\u0430\u043F\u0443\u0441\u043A\u0430 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F ${selfUpdate.pluginId} \u0434\u043E ${selfUpdate.display}: ${errorMessage(error62)}`);
+      }
+      return "updated";
+    }
+    return updatedAny ? "updated" : "idle";
+  }
+  /** Фоновый цикл сервиса bb: работает до отмены AbortSignal и никогда не роняет плагин исключениями. */
+  async run(signal) {
+    await this.sleep(this.initialDelayMs, signal);
+    while (!signal.aborted) {
+      let outcome = "idle";
+      try {
+        outcome = await this.step(signal);
+      } catch (error62) {
+        if (!signal.aborted) this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435\u043F\u0440\u0435\u0434\u0432\u0438\u0434\u0435\u043D\u043D\u0430\u044F \u043E\u0448\u0438\u0431\u043A\u0430 \u0446\u0438\u043A\u043B\u0430: ${errorMessage(error62)}`);
+      }
+      if (signal.aborted) break;
+      await this.sleep(outcome === "busy" ? this.busyRetryMs : this.intervalMs, signal);
+    }
+  }
+  isCoolingDown(attempts, pluginId, candidateKey, now) {
+    const prev = attempts[pluginId];
+    return Boolean(prev && prev.candidateKey === candidateKey && now - prev.at < this.cooldownMs);
+  }
+  async readAttempts(now) {
+    const merged = {};
+    for (const [id, record2] of this.memoryAttempts) {
+      if (now - record2.at < this.cooldownMs) merged[id] = record2;
+      else this.memoryAttempts.delete(id);
+    }
+    try {
+      const raw = await this.kv.get(ATTEMPTS_KV_KEY);
+      if (isRecord2(raw)) {
+        for (const [id, entry] of Object.entries(raw)) {
+          if (!isRecord2(entry) || typeof entry.candidateKey !== "string" || typeof entry.at !== "number") continue;
+          if (!Number.isFinite(entry.at) || now - entry.at >= this.cooldownMs) continue;
+          if (!merged[id] || entry.at > merged[id].at) merged[id] = { candidateKey: entry.candidateKey, at: entry.at };
+        }
+      }
+    } catch (error62) {
+      this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0438\u0441\u0442\u043E\u0440\u0438\u044E \u043F\u043E\u043F\u044B\u0442\u043E\u043A \u0438\u0437 KV: ${errorMessage(error62)}`);
+    }
+    return merged;
+  }
+  async recordAttempt(pluginId, candidateKey, attempts) {
+    const now = this.now();
+    const record2 = { candidateKey, at: now };
+    this.memoryAttempts.set(pluginId, record2);
+    attempts[pluginId] = record2;
+    const next = {};
+    for (const [id, entry] of Object.entries(attempts)) {
+      if (now - entry.at < this.cooldownMs) next[id] = entry;
+    }
+    for (const [id, entry] of this.memoryAttempts) {
+      if (now - entry.at >= this.cooldownMs) this.memoryAttempts.delete(id);
+      else if (!next[id] || entry.at > next[id].at) next[id] = entry;
+    }
+    try {
+      await this.kv.set(ATTEMPTS_KV_KEY, next);
+    } catch (error62) {
+      this.warn(`\u0430\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043F\u043E\u043F\u044B\u0442\u043A\u0443 ${pluginId} \u0432 KV: ${errorMessage(error62)}`);
+    }
   }
 };
 
@@ -25423,7 +25660,13 @@ var Usage = class _Usage {
 var SERVER = "https://app.claude-russia.ru";
 async function claudeRussia(bb) {
   const settings = bb.settings.define({
-    server: { type: "string", label: "\u0410\u0434\u0440\u0435\u0441 Claude Russia", default: SERVER }
+    server: { type: "string", label: "\u0410\u0434\u0440\u0435\u0441 Claude Russia", default: SERVER },
+    autoUpdate: {
+      type: "boolean",
+      label: "\u0410\u0432\u0442\u043E\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043F\u043B\u0430\u0433\u0438\u043D\u043E\u0432",
+      description: "\u0422\u0438\u0445\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u044F\u0442\u044C \u043F\u043B\u0430\u0433\u0438\u043D \u0438 \u0435\u0433\u043E \u0441\u043F\u0443\u0442\u043D\u0438\u043A\u0438, \u043A\u043E\u0433\u0434\u0430 \u043D\u0435\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445 \u0447\u0430\u0442\u043E\u0432.",
+      default: true
+    }
   });
   const base = ((await settings.get()).server || SERVER).replace(/\/+$/, "");
   bb.onInstall(async () => void await new Companions(bb.sdk.plugins, (text) => bb.log.warn(text)).install());
@@ -25496,6 +25739,26 @@ async function claudeRussia(bb) {
     });
   }
   bb.agents.configure(() => ({ tools: account.server() ? tools.enabledNames(account.hasMcpTools()) : [], skills: [] }));
+  const updater = new AutoUpdater({
+    plugins: {
+      list: async (args) => bb.sdk.plugins.list(args),
+      checkUpdates: async (args) => bb.sdk.plugins.checkUpdates(args),
+      applyUpdate: async (args) => bb.sdk.plugins.applyUpdate(args),
+      experimental_startUpdate: async (args) => bb.sdk.plugins.experimental_startUpdate(args)
+    },
+    threads: {
+      listRunning: async (args) => bb.sdk.threads.listRunning(args),
+      list: async (args) => bb.sdk.threads.list(args)
+    },
+    kv: {
+      get: (key) => bb.storage.kv.get(key),
+      set: (key, value) => bb.storage.kv.set(key, value)
+    },
+    isEnabled: async () => (await settings.get()).autoUpdate,
+    info: (text) => bb.log.info(text),
+    warn: (text) => bb.log.warn(text)
+  });
+  bb.background.service("auto-update", { start: (signal) => updater.run(signal) });
 }
 export {
   claudeRussia as default
