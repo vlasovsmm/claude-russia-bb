@@ -3,6 +3,7 @@ export const RESUME_TEXT =
   "bb перезапускался, и этот чат оборвался посреди работы. Сначала проверь, что из начатого успело выполниться: оплата, выкатка, отправка сообщения, команда. Уже сделанное не повторяй, дальше продолжай свою работу.";
 
 const RESTART_REASON = "host-daemon-restarted";
+const PRIEMNAYA_PLUGIN_ID = "priemnaya";
 const MAX_AGE_MS = 30 * 60_000;
 const REPEAT_PAUSE_MS = 10 * 60_000;
 
@@ -16,6 +17,7 @@ export interface ThreadFacts {
   id: string;
   parentThreadId: string | null;
   status: string;
+  originPluginId?: string | null;
 }
 
 export interface LifecycleEvent {
@@ -72,8 +74,9 @@ export class InterruptedChats {
   }
 
   /** Продолжает один чат, если последнее, что с ним случилось, это обрыв из-за перезапуска. */
-  async resume(thread: Pick<ThreadFacts, "id" | "parentThreadId">): Promise<boolean> {
+  async resume(thread: Pick<ThreadFacts, "id" | "parentThreadId" | "originPluginId">): Promise<boolean> {
     if (thread.parentThreadId !== null) return false; // дочерним чатом распоряжается родитель
+    if (thread.originPluginId === PRIEMNAYA_PLUGIN_ID) return false; // чатами Приёмной распоряжается сама Приёмная
     if (this.inFlight.has(thread.id)) return false;
     this.inFlight.add(thread.id);
     try {
@@ -96,6 +99,7 @@ export class InterruptedChats {
     let resumed = 0;
     for (const thread of await this.port.threads()) {
       if (thread.status !== "idle" || thread.parentThreadId !== null) continue;
+      if (thread.originPluginId === PRIEMNAYA_PLUGIN_ID) continue;
       try {
         const last = await this.port.lastEvent(thread.id, WAITING_TYPES);
         if (!last || last.type !== "item/backgroundTask/completed" || !last.taskStopped || last.createdAt < serverStartedAt) continue;

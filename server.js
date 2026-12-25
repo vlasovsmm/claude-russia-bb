@@ -5,7 +5,7 @@ var __export = (target, all) => {
 };
 
 // package.json
-var version = "1.0.14";
+var version = "1.0.15";
 
 // src/account.ts
 import { existsSync as existsSync3 } from "node:fs";
@@ -56,7 +56,7 @@ import { basename, dirname as dirname2, join } from "node:path";
 import { dirname } from "node:path";
 
 // ../../vscode/claude-russia/package.json
-var version2 = "1.0.17";
+var version2 = "1.0.18";
 
 // ../../vscode/claude-russia/src/server.ts
 var DeviceGone = class extends Error {
@@ -757,7 +757,7 @@ var teksty_default = {
   \u041F\u043210: {
     \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430: "\u041C\u043E\u0434\u0435\u043B\u044C \u0438 \u0433\u043B\u0443\u0431\u0438\u043D\u0430 \u0440\u0430\u0437\u043C\u044B\u0448\u043B\u0435\u043D\u0438\u044F",
     "\u043F\u043E\u0434\u043F\u0438\u0441\u044C \u0440\u0430\u0441\u0445\u043E\u0434\u0430": "\u0440\u0430\u0441\u0445\u043E\u0434 \u043B\u0438\u043C\u0438\u0442\u0430 \xD72,5",
-    "\u043F\u043E\u0434\u043F\u0438\u0441\u044C \u043C\u043E\u0434\u0435\u043B\u0438": "Sonnet 5.5 \xB7 medium",
+    "\u043F\u043E\u0434\u043F\u0438\u0441\u044C \u043C\u043E\u0434\u0435\u043B\u0438": "Sonnet 5.6 \xB7 medium",
     "\u043F\u043E\u0434\u043F\u0438\u0441\u044C \u043C\u043E\u0434\u0435\u043B\u0438, \u0442\u0435\u043B\u0435\u0444\u043E\u043D": "Sonnet \xB7 medium",
     "\u043F\u0438\u043B\u044E\u043B\u044F \u0440\u0430\u0441\u0445\u043E\u0434\u0430": "\xD72,5"
   },
@@ -771,11 +771,11 @@ var teksty_default = {
     "\u0443\u0440\u043E\u0432\u0435\u043D\u044C 5": "max"
   },
   \u041F\u043212: {
-    Sonnet: "Sonnet 5.5",
+    Sonnet: "Sonnet 5.6",
     "Sonnet, \u0434\u043B\u044F \u0447\u0435\u0433\u043E": "\u041F\u043E\u0434\u0445\u043E\u0434\u0438\u0442 \u0434\u043B\u044F \u0431\u043E\u043B\u044C\u0448\u0438\u043D\u0441\u0442\u0432\u0430 \u0437\u0430\u0434\u0430\u0447: \u043F\u0438\u0441\u044C\u043C\u0430, \u0442\u0430\u0431\u043B\u0438\u0446\u044B, \u0441\u0432\u0435\u0440\u043A\u0430, \u0440\u0430\u0437\u0431\u043E\u0440 \u0434\u043E\u0433\u043E\u0432\u043E\u0440\u0430",
-    Opus: "Opus 5.5",
+    Opus: "Opus 5.6",
     "Opus, \u0434\u043B\u044F \u0447\u0435\u0433\u043E": "\u041A\u043E\u0433\u0434\u0430 \u043D\u0443\u0436\u0435\u043D \u043E\u0441\u043E\u0431\u0435\u043D\u043D\u043E \u0442\u043E\u0447\u043D\u044B\u0439 \u0440\u0430\u0437\u0431\u043E\u0440, \u0442\u0440\u0430\u0442\u0438\u0442 \u043B\u0438\u043C\u0438\u0442 \u0431\u044B\u0441\u0442\u0440\u0435\u0435",
-    Fable: "Fable 5.1",
+    Fable: "Fable 5.2",
     "Fable, \u0434\u043B\u044F \u0447\u0435\u0433\u043E": "\u0414\u043B\u044F \u0441\u0430\u043C\u044B\u0445 \u0431\u043E\u043B\u044C\u0448\u0438\u0445 \u0438 \u0441\u043B\u043E\u0436\u043D\u044B\u0445 \u0437\u0430\u0434\u0430\u0447",
     Gemini: "Gemini 4 Neon",
     "Gemini, \u0434\u043B\u044F \u0447\u0435\u0433\u043E": "\u041E\u0441\u043D\u043E\u0432\u043D\u0430\u044F \u0440\u0430\u0431\u043E\u0447\u0430\u044F \u043C\u043E\u0434\u0435\u043B\u044C \u0434\u043B\u044F \u0442\u0435\u043A\u0441\u0442\u043E\u0432, \u0442\u0430\u0431\u043B\u0438\u0446, \u0440\u0430\u0437\u0431\u043E\u0440\u043E\u0432 \u0438 \u043A\u043E\u0434\u0430",
@@ -925,8 +925,8 @@ var teksty_default = {
     \u043A\u043D\u043E\u043F\u043A\u0430: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043C\u043E\u0434\u0435\u043B\u044C"
   },
   \u041F\u043B19: {
-    "\u0442\u0435\u043A\u0441\u0442 \u043A\u043B\u0438\u0435\u043D\u0442\u0443": "Opus 5.5 \u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F \u0432 \u043F\u043E\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u0438\u043A \u0432 05:00 \u043F\u043E \u041C\u043E\u0441\u043A\u0432\u0435. \u0421 \u0432\u0430\u0448\u0438\u043C \u0434\u043E\u0441\u0442\u0443\u043F\u043E\u043C \u0432\u0441\u0451 \u0432 \u043F\u043E\u0440\u044F\u0434\u043A\u0435, \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u043E\u043A\u0430 \u0434\u0440\u0443\u0433\u0443\u044E \u043C\u043E\u0434\u0435\u043B\u044C.",
-    "\u0442\u0435\u043A\u0441\u0442 \u0441\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A\u0443": "\u041B\u0438\u043C\u0438\u0442 Opus 5.5 \u0443 \u043A\u043E\u043C\u0430\u043D\u0434\u044B \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u043B\u0441\u044F \u0434\u043E \u043F\u043E\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u0438\u043A\u0430, 05:00 \u043F\u043E \u041C\u043E\u0441\u043A\u0432\u0435. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044E \u043C\u043E\u0434\u0435\u043B\u044C.",
+    "\u0442\u0435\u043A\u0441\u0442 \u043A\u043B\u0438\u0435\u043D\u0442\u0443": "Opus 5.6 \u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F \u0432 \u043F\u043E\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u0438\u043A \u0432 05:00 \u043F\u043E \u041C\u043E\u0441\u043A\u0432\u0435. \u0421 \u0432\u0430\u0448\u0438\u043C \u0434\u043E\u0441\u0442\u0443\u043F\u043E\u043C \u0432\u0441\u0451 \u0432 \u043F\u043E\u0440\u044F\u0434\u043A\u0435, \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u043E\u043A\u0430 \u0434\u0440\u0443\u0433\u0443\u044E \u043C\u043E\u0434\u0435\u043B\u044C.",
+    "\u0442\u0435\u043A\u0441\u0442 \u0441\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A\u0443": "\u041B\u0438\u043C\u0438\u0442 Opus 5.6 \u0443 \u043A\u043E\u043C\u0430\u043D\u0434\u044B \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u043B\u0441\u044F \u0434\u043E \u043F\u043E\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u0438\u043A\u0430, 05:00 \u043F\u043E \u041C\u043E\u0441\u043A\u0432\u0435. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044E \u043C\u043E\u0434\u0435\u043B\u044C.",
     \u043A\u043D\u043E\u043F\u043A\u0430: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043C\u043E\u0434\u0435\u043B\u044C"
   },
   \u041F\u043B20: {
@@ -1066,7 +1066,7 @@ var teksty_default = {
     "\u0441\u0440\u043E\u043A \u0437\u0430\u0432\u0442\u0440\u0430": "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0437\u0430\u0432\u0442\u0440\u0430 \u0432 10:40 \u043F\u043E \u041C\u043E\u0441\u043A\u0432\u0435",
     "\u043F\u043E\u043B\u043E\u0441\u0430 \u043F\u0440\u043E\u0431\u043D\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430": "\u041F\u0440\u043E\u0431\u043D\u044B\u0439 \u0434\u043E\u0441\u0442\u0443\u043F",
     "\u043F\u043E\u043B\u043E\u0441\u0430 \u043D\u0435\u0434\u0435\u043B\u0438": "\u042D\u0442\u0430 \u043D\u0435\u0434\u0435\u043B\u044F",
-    "\u043F\u043E\u043B\u043E\u0441\u0430 \u043C\u043E\u0434\u0435\u043B\u0438": "\u041D\u0435\u0434\u0435\u043B\u044F \u043D\u0430 \u043C\u043E\u0434\u0435\u043B\u0438 Opus 5.5",
+    "\u043F\u043E\u043B\u043E\u0441\u0430 \u043C\u043E\u0434\u0435\u043B\u0438": "\u041D\u0435\u0434\u0435\u043B\u044F \u043D\u0430 \u043C\u043E\u0434\u0435\u043B\u0438 Opus",
     "\u043F\u043E\u043B\u043E\u0441\u0430 \u0434\u043E\u043A\u0443\u043F\u043A\u0438": "\u0414\u043E\u043A\u0443\u043F\u043B\u0435\u043D\u043D\u0430\u044F \u043D\u0435\u0434\u0435\u043B\u044F",
     "\u0441\u0440\u043E\u043A \u0441\u0435\u0433\u043E\u0434\u043D\u044F": "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0432 15:20 \u043F\u043E \u041C\u043E\u0441\u043A\u0432\u0435",
     "\u0441\u0440\u043E\u043A \u043D\u0435\u0434\u0435\u043B\u0438": "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0432 \u043F\u043E\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u0438\u043A \u0432 05:00 \u043F\u043E \u041C\u043E\u0441\u043A\u0432\u0435",
@@ -2269,7 +2269,7 @@ function limitBars(answer, now) {
     const name = windows.weeklyScoped.label;
     bars.push({
       key: "scoped",
-      label: teksty.t("\u041B14", "\u043F\u043E\u043B\u043E\u0441\u0430 \u043C\u043E\u0434\u0435\u043B\u0438").replace(" Opus 5.5", () => name ? ` ${name}` : ""),
+      label: teksty.t("\u041B14", "\u043F\u043E\u043B\u043E\u0441\u0430 \u043C\u043E\u0434\u0435\u043B\u0438").replace(/\s+Opus(?:\s+[\d.]+)?$/, () => name ? ` ${name}` : ""),
       ...cut(windows.weeklyScoped),
       when: renewText(windows.weeklyScoped.resetsAt, now)
     });
@@ -2714,7 +2714,7 @@ var SecretsFile = class {
 
 // ../../vscode/claude-russia/src/kit.ts
 import { createHash as createHash2, randomUUID as randomUUID2 } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { access, mkdir as mkdir7, readdir as readdir4, readFile as readFile5, rename as rename2, rm as rm5, writeFile as writeFile5 } from "node:fs/promises";
 import { join as join6 } from "node:path";
 
@@ -3272,6 +3272,21 @@ var Kit = class _Kit {
       return false;
     }
   }
+  /** Проверяет подпапки распакованных плагинов на наличие обычного файла `bin/cc-metrics` (без привязки к имени плагина). */
+  static hasMetricsToolSync(pluginsDir) {
+    try {
+      for (const entry of readdirSync(pluginsDir, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        try {
+          if (lstatSync(join6(pluginsDir, entry.name, "bin", "cc-metrics")).isFile()) return true;
+        } catch {
+        }
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
   static parseMcpTools(raw) {
     try {
       const data = JSON.parse(raw);
@@ -3433,6 +3448,10 @@ var Places = class _Places {
   static hasCmdMeta(path) {
     return hasCmdMeta(path);
   }
+  /** Папка распакованных плагинов набора внутри корня данных расширения. */
+  static pluginsDir(root) {
+    return join7(root, "claude", "ccr-plugins");
+  }
   /** Пропуск к модели и ключ устройства, права 0600. */
   get secrets() {
     return join7(this.root, "secrets.json");
@@ -3471,7 +3490,7 @@ var Places = class _Places {
     return join7(this.config, "ccr-mcp.json");
   }
   get plugins() {
-    return join7(this.config, "ccr-plugins");
+    return _Places.pluginsDir(this.root);
   }
   get skills() {
     return join7(this.config, "skills");
@@ -3583,6 +3602,87 @@ var Places = class _Places {
   }
 };
 
+// ../../vscode/claude-russia/src/mcp/metricsArgs.ts
+var COMMAND_RE = /^[a-z][a-z0-9-]{0,23}$/;
+var KEY_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
+var CTRL_RE = /[\0\r\n]/;
+var STR_RULES = [
+  ["month", "--month", /^\d{4}-(0[1-9]|1[0-2])$/, "\u0413\u0413\u0413\u0413-\u041C\u041C"],
+  ["from", "--from", /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, "\u0413\u0413\u0413\u0413-\u041C\u041C-\u0414\u0414"],
+  ["to", "--to", /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, "\u0413\u0413\u0413\u0413-\u041C\u041C-\u0414\u0414"],
+  ["date", "--date", /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, "\u0413\u0413\u0413\u0413-\u041C\u041C-\u0414\u0414"],
+  ["format", "--format", /^(online|offline|all)$/, "online, offline \u0438\u043B\u0438 all"],
+  ["rows", "--rows", /^\d+(?:[-:]\d+)?$/, "\u0432\u0438\u0434 1-100"]
+];
+var TEXT_RULES = [
+  ["segment", "--club", 40, true],
+  ["tab", "--tab", 120, false],
+  ["search", "--search", 120, false]
+];
+var BOOL_FLAGS = {
+  json: "--json",
+  list: "--list",
+  overdue_only: "--overdue-only",
+  include_filtered: "--include-filtered",
+  by_city: "--by-city",
+  by_tier: "--by-tariff",
+  by_tenure: "--by-tenure",
+  by_utm: "--by-utm",
+  by_manager: "--by-manager",
+  with_retention: "--with-retention"
+};
+var ALLOWED = /* @__PURE__ */ new Set([
+  "command",
+  "key",
+  ...STR_RULES.map(([k]) => k),
+  ...TEXT_RULES.map(([k]) => k),
+  ...Object.keys(BOOL_FLAGS)
+]);
+var quote = (text) => `'${text.replace(/'/g, "'\\''")}'`;
+function buildMetricsCommand(args) {
+  for (const prop of Object.keys(args)) {
+    if (!ALLOWED.has(prop)) return { ok: false, error: `\u043D\u0435\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0439 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440: ${prop}` };
+  }
+  const cmd = typeof args.command === "string" ? args.command.trim() : "";
+  if (!COMMAND_RE.test(cmd)) return { ok: false, error: `\u043D\u0435\u0432\u0435\u0440\u043D\u043E\u0435 \u0438\u043C\u044F \u0441\u0440\u0435\u0437\u0430 command: ${cmd}` };
+  const parts = ["cc-metrics", cmd];
+  if (args.key !== void 0) {
+    if (typeof args.key !== "string") return { ok: false, error: "\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 key \u0434\u043E\u043B\u0436\u0435\u043D \u0431\u044B\u0442\u044C \u0441\u0442\u0440\u043E\u043A\u043E\u0439" };
+    const key = args.key.trim();
+    if (key) {
+      if (!KEY_RE.test(key)) return { ok: false, error: `\u043D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u043A\u043B\u044E\u0447 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430 key: ${key}` };
+      parts.push(quote(key));
+    }
+  }
+  for (const [prop, flag, re, hint] of STR_RULES) {
+    const raw = args[prop];
+    if (raw === void 0) continue;
+    if (typeof raw !== "string") return { ok: false, error: `\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 ${prop} \u0434\u043E\u043B\u0436\u0435\u043D \u0431\u044B\u0442\u044C \u0441\u0442\u0440\u043E\u043A\u043E\u0439` };
+    const val = raw.trim();
+    if (!val) continue;
+    if (!re.test(val)) return { ok: false, error: `\u043D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 ${prop} (${hint})` };
+    parts.push(`${flag}=${quote(val)}`);
+  }
+  for (const [prop, flag, maxLen, banDash] of TEXT_RULES) {
+    const raw = args[prop];
+    if (raw === void 0) continue;
+    if (typeof raw !== "string") return { ok: false, error: `\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 ${prop} \u0434\u043E\u043B\u0436\u0435\u043D \u0431\u044B\u0442\u044C \u0441\u0442\u0440\u043E\u043A\u043E\u0439` };
+    const val = banDash ? raw.trim() : raw;
+    if (!val) continue;
+    if (banDash && val.startsWith("-") || CTRL_RE.test(val) || val.length > maxLen) {
+      return { ok: false, error: `\u043D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 ${prop}` };
+    }
+    parts.push(`${flag}=${quote(val)}`);
+  }
+  for (const [prop, flag] of Object.entries(BOOL_FLAGS)) {
+    const raw = args[prop];
+    if (raw === void 0) continue;
+    if (typeof raw !== "boolean") return { ok: false, error: `\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 ${prop} \u0434\u043E\u043B\u0436\u0435\u043D \u0431\u044B\u0442\u044C \u043B\u043E\u0433\u0438\u0447\u0435\u0441\u043A\u0438\u043C` };
+    if (raw) parts.push(flag);
+  }
+  return { ok: true, command: `command -v cc-metrics >/dev/null 2>&1 || exit 126; ${parts.join(" ")}` };
+}
+
 // ../../vscode/claude-russia/src/mcp/tools.ts
 var MODEL_ERRORS = {
   "\u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E": "\u0423\u0434\u0430\u043B\u0451\u043D\u043D\u044B\u0439 \u0441\u0435\u0440\u0432\u0435\u0440 \u0435\u0449\u0451 \u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0451\u043D. \u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0435\u0433\u043E \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445.",
@@ -3665,6 +3765,40 @@ var REMOTE_TOOLS = [
     }
   }
 ];
+var METRICS_TOOLS = [
+  {
+    name: "metriki",
+    description: "\u0412\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0433\u043E\u0442\u043E\u0432\u044B\u0435 read-only \u0430\u043D\u0430\u043B\u0438\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0441\u0440\u0435\u0437\u044B \u0438 \u0441\u0432\u043E\u0434\u043A\u0438 \u0440\u0430\u0431\u043E\u0447\u0435\u0439 \u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u044B \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u0412\u044B\u0437\u044B\u0432\u0430\u0439 \u0432\u043C\u0435\u0441\u0442\u043E \u0440\u0443\u0447\u043D\u043E\u0433\u043E SQL, \u043A\u043E\u0433\u0434\u0430 \u043D\u0443\u0436\u043D\u044B \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u0438 \u0437\u0430 \u043F\u0435\u0440\u0438\u043E\u0434; \u0442\u043E\u0447\u043D\u044B\u0439 \u0441\u043F\u0438\u0441\u043E\u043A \u0441\u0440\u0435\u0437\u043E\u0432 \u0431\u0435\u0440\u0438 \u0438\u0437 \u043F\u0430\u043C\u044F\u0442\u043A\u0438.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        command: { type: "string", description: "\u0418\u043C\u044F \u0430\u043D\u0430\u043B\u0438\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E \u0441\u0440\u0435\u0437\u0430 (\u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0430, \u0446\u0438\u0444\u0440\u044B, \u0434\u0435\u0444\u0438\u0441)" },
+        month: { type: "string", description: "\u041C\u0435\u0441\u044F\u0446 \u0413\u0413\u0413\u0413-\u041C\u041C" },
+        from: { type: "string", description: "\u041D\u0430\u0447\u0430\u043B\u043E \u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u0413\u0413\u0413\u0413-\u041C\u041C-\u0414\u0414" },
+        to: { type: "string", description: "\u041A\u043E\u043D\u0435\u0446 \u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u0413\u0413\u0413\u0413-\u041C\u041C-\u0414\u0414" },
+        date: { type: "string", description: "\u0414\u0430\u0442\u0430 \u0441\u0440\u0435\u0437\u0430 \u0413\u0413\u0413\u0413-\u041C\u041C-\u0414\u0414" },
+        segment: { type: "string", description: "\u0424\u0438\u043B\u044C\u0442\u0440 \u0441\u0435\u0433\u043C\u0435\u043D\u0442\u0430" },
+        format: { type: "string", enum: ["online", "offline", "all"], description: "\u0424\u043E\u0440\u043C\u0430\u0442: online, offline \u0438\u043B\u0438 all" },
+        key: { type: "string", description: "\u041A\u043B\u044E\u0447 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430 \u0442\u0430\u0431\u043B\u0438\u0446\u044B" },
+        tab: { type: "string", description: "\u0418\u043C\u044F \u0432\u043A\u043B\u0430\u0434\u043A\u0438 \u0442\u0430\u0431\u043B\u0438\u0446\u044B" },
+        search: { type: "string", description: "\u041F\u043E\u0438\u0441\u043A \u043F\u043E\u0434\u0441\u0442\u0440\u043E\u043A\u0438 \u0432 \u0442\u0430\u0431\u043B\u0438\u0446\u0435" },
+        rows: { type: "string", description: "\u0414\u0438\u0430\u043F\u0430\u0437\u043E\u043D \u0441\u0442\u0440\u043E\u043A, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 1-100" },
+        json: { type: "boolean", description: "\u0412\u044B\u0432\u043E\u0434 \u0432 JSON" },
+        list: { type: "boolean", description: "\u0412\u0435\u0440\u043D\u0443\u0442\u044C \u0441\u043F\u0438\u0441\u043E\u043A \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0438\u043B\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u0432" },
+        overdue_only: { type: "boolean", description: "\u0422\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u043E\u0441\u0440\u043E\u0447\u0435\u043D\u043D\u044B\u0435 \u0437\u0430\u043F\u0438\u0441\u0438" },
+        include_filtered: { type: "boolean", description: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043E\u0442\u0441\u0435\u044F\u043D\u043D\u044B\u0435 \u0437\u0430\u043F\u0438\u0441\u0438" },
+        by_city: { type: "boolean", description: "\u0420\u0430\u0437\u0431\u0438\u0432\u043A\u0430 \u043F\u043E \u0433\u043E\u0440\u043E\u0434\u0430\u043C" },
+        by_tier: { type: "boolean", description: "\u0420\u0430\u0437\u0431\u0438\u0432\u043A\u0430 \u043F\u043E \u0443\u0440\u043E\u0432\u043D\u044F\u043C" },
+        by_tenure: { type: "boolean", description: "\u0420\u0430\u0437\u0431\u0438\u0432\u043A\u0430 \u043F\u043E \u0441\u0440\u043E\u043A\u0443 \u0443\u0447\u0430\u0441\u0442\u0438\u044F" },
+        by_utm: { type: "boolean", description: "\u0420\u0430\u0437\u0431\u0438\u0432\u043A\u0430 \u043F\u043E UTM-\u043C\u0435\u0442\u043A\u0430\u043C" },
+        by_manager: { type: "boolean", description: "\u0420\u0430\u0437\u0431\u0438\u0432\u043A\u0430 \u043F\u043E \u043C\u0435\u043D\u0435\u0434\u0436\u0435\u0440\u0430\u043C" },
+        with_retention: { type: "boolean", description: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0441\u0440\u0435\u0437 \u0443\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u044F" }
+      },
+      required: ["command"]
+    }
+  }
+];
 var READ_DIR = ".tmp/prochitat";
 var FULL_MARK_PREFIX = "@@workspace-tools-full-text-";
 var ROWS_RE = /^\d+(?:[-:]\d+)?$/;
@@ -3689,12 +3823,19 @@ var Tools = class _Tools {
   static remoteSpecs() {
     return [...REMOTE_TOOLS];
   }
+  static metricsSpecs() {
+    return [...METRICS_TOOLS];
+  }
   static allSpecs() {
-    return [...BASE_TOOLS, ...REMOTE_TOOLS];
+    return [...BASE_TOOLS, ...REMOTE_TOOLS, ...METRICS_TOOLS];
   }
   list() {
-    const enabled = this.secrets ? Kit.readMcpToolsSync(join8(dirname8(this.secrets), MCP_TOOLS_FILE)) : false;
-    return enabled ? _Tools.allSpecs() : _Tools.baseSpecs();
+    if (!this.secrets) return _Tools.baseSpecs();
+    const root = dirname8(this.secrets);
+    const specs = _Tools.baseSpecs();
+    if (Kit.readMcpToolsSync(join8(root, MCP_TOOLS_FILE))) specs.push(...REMOTE_TOOLS);
+    if (Kit.hasMetricsToolSync(Places.pluginsDir(root))) specs.push(...METRICS_TOOLS);
+    return specs;
   }
   async call(name, args) {
     const device = await new SecretsFile(this.secrets).read();
@@ -3716,6 +3857,8 @@ var Tools = class _Tools {
           return await this.servisSpisok(server, args.server);
         case "servis_vyzov":
           return await this.servisVyzov(server, args.server, args.tool, args.arguments);
+        case "metriki":
+          return await this.metriki(server, args);
         default:
           return _Tools.fail(`\u043D\u0435\u0442 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0430 ${name}`);
       }
@@ -3785,6 +3928,16 @@ var Tools = class _Tools {
       return lines.join("\n");
     }).join("\n\n");
   }
+  async metriki(server, args) {
+    const built = buildMetricsCommand(args);
+    if (!built.ok) return _Tools.fail(built.error);
+    const ran = await server.komanda(built.command);
+    if (ran.code === 126) return _Tools.fail(MODEL_ERRORS["\u043D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430"]);
+    let text = ran.code === 0 ? ran.out : `${ran.out}
+[\u043A\u043E\u0434 \u0432\u044B\u0445\u043E\u0434\u0430 ${ran.code}]`;
+    if (ran.cut) text += "\n[\u0432\u044B\u0432\u043E\u0434 \u043E\u0431\u0440\u0435\u0437\u0430\u043D \u0434\u043E 1 \u041C\u0438\u0411, \u0441\u0443\u0437\u044C \u0437\u0430\u043F\u0440\u043E\u0441]";
+    return { content: [{ type: "text", text: text || "(\u043F\u0443\u0441\u0442\u043E\u0439 \u0432\u044B\u0432\u043E\u0434)" }], isError: ran.code !== 0 };
+  }
   async komanda(server, command) {
     const ran = await server.komanda(command);
     let text = ran.code === 0 ? ran.out : `${ran.out}
@@ -3835,10 +3988,10 @@ var Tools = class _Tools {
     const dir = randomUUID3();
     const mark = `${FULL_MARK_PREFIX}${randomBytes(16).toString("hex")}@@`;
     await server.putFile(`${READ_DIR}/${dir}/${name}`, body);
-    const quote = (text2) => `'${text2.replace(/'/g, "'\\''")}'`;
-    const rowsArg = cleanRows ? ` --rows ${quote(cleanRows)}` : "";
+    const quote2 = (text2) => `'${text2.replace(/'/g, "'\\''")}'`;
+    const rowsArg = cleanRows ? ` --rows ${quote2(cleanRows)}` : "";
     const ran = await server.komanda(
-      `base="$PWD/${READ_DIR}"; find "$base" -mindepth 1 -maxdepth 1 -mmin +1440 -exec rm -rf {} + 2>/dev/null || true; d="$base/${dir}"; trap 'rm -rf "$d"' EXIT; trap 'exit 124' TERM; cd "$d" || exit 1; CC_JAIL_CWD="$d" galera-read ${quote(name)}${sheet ? ` ${quote(sheet)}` : ""}${rowsArg} 2>&1; code=$?; for f in *.txt; do [ -f "$f" ] && printf '\\n%s %s\\n' ${quote(mark)} "$f" && cat "$f"; done; exit $code`
+      `base="$PWD/${READ_DIR}"; find "$base" -mindepth 1 -maxdepth 1 -mmin +1440 -exec rm -rf {} + 2>/dev/null || true; d="$base/${dir}"; trap 'rm -rf "$d"' EXIT; trap 'exit 124' TERM; cd "$d" || exit 1; CC_JAIL_CWD="$d" galera-read ${quote2(name)}${sheet ? ` ${quote2(sheet)}` : ""}${rowsArg} 2>&1; code=$?; for f in *.txt; do [ -f "$f" ] && printf '\\n%s %s\\n' ${quote2(mark)} "$f" && cat "$f"; done; exit $code`
     );
     const [said, full] = _Tools.split(ran.out, mark);
     let text = said.trim();
@@ -4018,8 +4171,8 @@ var WindowFiles = class _WindowFiles {
       как есть. Папка наша, а списка флагов нет — Claude не запускается: без --settings пропуск не защищён от чужого
       .claude/settings.json. */
   static sh() {
-    const quote = (text) => `'${text.replace(/'/g, `'\\''`)}'`;
-    const noFlags = quote(say.note("\u043D\u0435\u0442 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A \u043E\u043A\u043D\u0430"));
+    const quote2 = (text) => `'${text.replace(/'/g, `'\\''`)}'`;
+    const noFlags = quote2(say.note("\u043D\u0435\u0442 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A \u043E\u043A\u043D\u0430"));
     return [
       "#!/bin/sh",
       "# Claude Russia: \u0437\u0430\u043F\u0443\u0441\u043A\u0430\u0435\u0442 Claude Code \u0441 \u043D\u0430\u0448\u0438\u043C\u0438 \u0444\u043B\u0430\u0433\u0430\u043C\u0438 \u0438\u0437 ccr-args. \u0424\u0430\u0439\u043B \u043A\u043B\u0430\u0434\u0451\u0442 \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435, \u043F\u0440\u0430\u0432\u043A\u0438 \u0437\u0430\u0442\u0440\u0443\u0442\u0441\u044F.",
@@ -4040,7 +4193,7 @@ var WindowFiles = class _WindowFiles {
       "  done",
       '  [ -n "$ccr_sdk" ] || exec "$real" "$@"',
       "fi",
-      ..._WindowFiles.bbMode(quote(teksty.t("\u0411\u04111", "\u043D\u0435\u0442 \u0432\u0445\u043E\u0434\u0430"))),
+      ..._WindowFiles.bbMode(quote2(teksty.t("\u0411\u04111", "\u043D\u0435\u0442 \u0432\u0445\u043E\u0434\u0430"))),
       'dir="${CLAUDE_CONFIG_DIR:-}"',
       'if [ -n "$dir" ] && [ -r "$dir/ccr-args" ]; then',
       '  while IFS= read -r word || [ -n "$word" ]; do',
@@ -4916,11 +5069,11 @@ var Program = class _Program {
   /** sh без секретов: наши CCR_HOME и CLAUDE_CONFIG_DIR и обёртка. Пути в одинарных кавычках: в домашней папке
       бывают пробелы, кириллица и апостроф. */
   static launcher(h) {
-    const quote = (text) => `'${text.replace(/'/g, `'\\''`)}'`;
+    const quote2 = (text) => `'${text.replace(/'/g, `'\\''`)}'`;
     return [
       "#!/bin/sh",
       "# Claude Russia: Claude Code \u0441 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u043C\u0438 Claude Russia \u0434\u043B\u044F \u0441\u043B\u0443\u0436\u0435\u0431\u043D\u044B\u0445 \u0437\u0430\u043F\u0443\u0441\u043A\u043E\u0432 bb. \u0424\u0430\u0439\u043B \u043A\u043B\u0430\u0434\u0451\u0442 \u043F\u043B\u0430\u0433\u0438\u043D, \u043F\u0440\u0430\u0432\u043A\u0438 \u0437\u0430\u0442\u0440\u0443\u0442\u0441\u044F.",
-      `CCR_HOME=${quote(h.root)} CLAUDE_CONFIG_DIR=${quote(h.places.config)} exec ${quote(h.wrapper)} "$@"`,
+      `CCR_HOME=${quote2(h.root)} CLAUDE_CONFIG_DIR=${quote2(h.places.config)} exec ${quote2(h.wrapper)} "$@"`,
       ""
     ].join("\n");
   }
@@ -4972,6 +5125,7 @@ var Account = class {
   view = { phase: "out" };
   device = null;
   mcpTools = false;
+  metricsTool = false;
   ready = false;
   geminiReady = false;
   geminiBaseUrl = null;
@@ -4997,6 +5151,7 @@ var Account = class {
     const device = await this.secrets.read();
     if (!device) {
       this.mcpTools = false;
+      this.metricsTool = false;
       void this.dropLine();
       void this.dropAcp();
       if (existsSync3(this.home.places.mcpTools)) void rm9(this.home.places.mcpTools, { force: true }).catch(() => {
@@ -5008,6 +5163,7 @@ var Account = class {
     }
     this.device = device;
     this.mcpTools = await Kit.readMcpTools(this.home.places.mcpTools);
+    this.metricsTool = Kit.hasMetricsToolSync(this.home.places.plugins);
     this.set({ phase: "in", login: device.person.login });
     if (await this.program.version()) {
       await this.files.link(device);
@@ -5111,6 +5267,10 @@ var Account = class {
   hasMcpTools() {
     return Boolean(this.device) && this.mcpTools;
   }
+  /** Доступен ли прямой инструмент аналитических срезов `metriki` по распакованным плагинам набора. */
+  hasMetricsTool() {
+    return Boolean(this.device) && this.metricsTool;
+  }
   async wait(poll, ms) {
     const api = new Server(this.base, "", this.client);
     const deadline = Date.now() + ms;
@@ -5164,7 +5324,10 @@ var Account = class {
       });
       return false;
     }
-    if (answer !== null) this.mcpTools = Boolean(answer.mcp_tools);
+    if (answer !== null) {
+      this.mcpTools = Boolean(answer.mcp_tools);
+      this.metricsTool = Kit.hasMetricsToolSync(this.home.places.plugins);
+    }
     if (answer === null && this.geminiReady && !this.ready) {
       this.startTimers();
       this.set({ phase: "in", login: device.person.login, note: this.view.note });
@@ -5304,6 +5467,7 @@ var Account = class {
     this.timer = this.watch = void 0;
     this.device = null;
     this.mcpTools = false;
+    this.metricsTool = false;
     this.ready = false;
     this.geminiReady = false;
     this.geminiBaseUrl = null;
@@ -25556,8 +25720,11 @@ var BbTools = class {
   specs() {
     return Tools.allSpecs();
   }
-  enabledNames(withMcpTools) {
-    return (withMcpTools ? Tools.allSpecs() : Tools.baseSpecs()).map((spec) => spec.name);
+  enabledNames(withMcpTools, withMetricsTool = false) {
+    const specs = Tools.baseSpecs();
+    if (withMcpTools) specs.push(...Tools.remoteSpecs());
+    if (withMetricsTool) specs.push(...Tools.metricsSpecs());
+    return specs.map((spec) => spec.name);
   }
   async call(name, args, threadId) {
     const server = this.server();
@@ -25738,7 +25905,10 @@ async function claudeRussia(bb) {
       execute: (args, ctx) => tools.call(spec.name, args, ctx.threadId)
     });
   }
-  bb.agents.configure(() => ({ tools: account.server() ? tools.enabledNames(account.hasMcpTools()) : [], skills: [] }));
+  bb.agents.configure(() => ({
+    tools: account.server() ? tools.enabledNames(account.hasMcpTools(), account.hasMetricsTool()) : [],
+    skills: []
+  }));
   const updater = new AutoUpdater({
     plugins: {
       list: async (args) => bb.sdk.plugins.list(args),

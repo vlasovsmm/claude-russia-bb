@@ -26,11 +26,20 @@ export interface AutoResumeRuntime {
   runChecksAfterStart(signal: AbortSignal): Promise<void>;
 }
 
+const PRIEMNAYA_PLUGIN_ID = "priemnaya";
+
 interface ThreadGuardFields {
   parentThreadId?: string | null;
   archivedAt?: number | null;
   deletedAt?: number | null;
   visibility?: string | null;
+  originPluginId?: string | null;
+}
+
+function readOriginPluginId(thread: unknown): string | null {
+  if (typeof thread !== "object" || thread === null) return null;
+  const value = Reflect.get(thread, "originPluginId");
+  return typeof value === "string" ? value : null;
 }
 
 function isOpenVisibleRootThread(thread: ThreadGuardFields): boolean {
@@ -38,7 +47,8 @@ function isOpenVisibleRootThread(thread: ThreadGuardFields): boolean {
     thread.parentThreadId === null &&
     thread.archivedAt == null &&
     thread.deletedAt == null &&
-    thread.visibility === "visible"
+    thread.visibility === "visible" &&
+    readOriginPluginId(thread) !== PRIEMNAYA_PLUGIN_ID
   );
 }
 
@@ -72,7 +82,12 @@ export function createChatPort(bb: BbPluginApi): ChatPort {
       const threads = await listAllOpenThreads(bb);
       return threads
         .filter((thread) => thread.archivedAt == null && thread.deletedAt == null && (thread.visibility ?? "visible") === "visible")
-        .map((thread) => ({ id: thread.id, parentThreadId: thread.parentThreadId ?? null, status: thread.status }));
+        .map((thread) => ({
+          id: thread.id,
+          parentThreadId: thread.parentThreadId ?? null,
+          status: thread.status,
+          originPluginId: readOriginPluginId(thread),
+        }));
     },
     async lastEvent(threadId, types) {
       const [event] = await bb.sdk.threads.events.list({ threadId, order: "desc", limit: "1", types });
@@ -146,7 +161,7 @@ export function setupAutoResume(bb: BbPluginApi, options: ResumeRuntimeOptions =
     }
     if (shutdown.signal.aborted || !isOpenVisibleRootThread(fresh) || fresh.status !== "error") return;
     await chats
-      .resume({ id: fresh.id, parentThreadId: fresh.parentThreadId })
+      .resume({ id: fresh.id, parentThreadId: fresh.parentThreadId, originPluginId: readOriginPluginId(fresh) })
       .catch((error) => bb.log.warn(`Чат ${fresh.id} не продолжен: ${error}`));
   });
 
